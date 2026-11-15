@@ -1,0 +1,11 @@
+{
+ "name":"ground_11_ramp_smoke", "condition":"ground with internal reference ramp",
+ "telemetry_timeout_s":0.5,"max_measured_speed_mps":0.18,
+ "setup":["PID B 400 900 0","LIMIT 95","RAMP 0.3"],
+ "stages":[
+  {"label":"idle","commands":["STOP"],"seconds":1},
+  {"label":"both_target_0.10_ramped","commands":["SPEED 0.10 0.10","ENABLE"],"seconds":4},
+  {"label":"both_target_0_soft_stop","commands":["SPEED 0 0"],"seconds":2},
+  {"label":"stop","commands":["STOP"],"seconds":1}
+ ]
+}

@@ -1,0 +1,110 @@
+{
+  "purpose": "Zero-output USB release preflight, intentional watchdog fault then cleared",
+  "checks": [
+    {
+      "command": "STOP",
+      "response": "OK STOP",
+      "host_time_s": 1794747231.1453938
+    },
+    {
+      "command": "STREAM 1",
+      "response": "OK STREAM 1",
+      "host_time_s": 1794747231.1503496
+    },
+    {
+      "command": "STATUS",
+      "response": "OK enabled=0 fault=0 target=0.000,0.000 limit=95.0 PID_L=400.000,900.000,0.000 PID_R=400.000,900.000,0.000 dt_ms=20.000 speed=0.0000,0.0000 duty=0,0 mode=PID ref=0.0000,0.0000 ramp=0.300 wifi=off",
+      "host_time_s": 1794747231.2724473
+    },
+    {
+      "command": "SPEED 0.12 -0.10",
+      "response": "OK SPEED",
+      "host_time_s": 1794747231.291002
+    },
+    {
+      "command": "STATUS",
+      "response": "OK enabled=0 fault=0 target=0.120,-0.100 limit=95.0 PID_L=400.000,900.000,0.000 PID_R=400.000,900.000,0.000 dt_ms=20.000 speed=0.0000,0.0000 duty=0,0 mode=PID ref=0.0000,0.0000 ramp=0.300 wifi=off",
+      "host_time_s": 1794747231.3936563
+    },
+    {
+      "command": "SPEED nan 0",
+      "response": "ERR command/range (STOP ENABLE PING SPEED l r PWM l r STREAM 0/1 PID L/R/B kp ki kd LIMIT percent RAMP m/s^2 STATUS)",
+      "host_time_s": 1794747231.4212165
+    },
+    {
+      "command": "SPEED 0.46 0",
+      "response": "ERR command/range (STOP ENABLE PING SPEED l r PWM l r STREAM 0/1 PID L/R/B kp ki kd LIMIT percent RAMP m/s^2 STATUS)",
+      "host_time_s": 1794747231.4405262
+    },
+    {
+      "command": "LIMIT 0",
+      "response": "ERR command/range (STOP ENABLE PING SPEED l r PWM l r STREAM 0/1 PID L/R/B kp ki kd LIMIT percent RAMP m/s^2 STATUS)",
+      "host_time_s": 1794747231.4598365
+    },
+    {
+      "command": "RAMP -1",
+      "response": "ERR command/range (STOP ENABLE PING SPEED l r PWM l r STREAM 0/1 PID L/R/B kp ki kd LIMIT percent RAMP m/s^2 STATUS)",
+      "host_time_s": 1794747231.479156
+    },
+    {
+      "command": "RAMP 3",
+      "response": "ERR command/range (STOP ENABLE PING SPEED l r PWM l r STREAM 0/1 PID L/R/B kp ki kd LIMIT percent RAMP m/s^2 STATUS)",
+      "host_time_s": 1794747231.498572
+    },
+    {
+      "command": "PID B -1 900 0",
+      "response": "ERR command/range (STOP ENABLE PING SPEED l r PWM l r STREAM 0/1 PID L/R/B kp ki kd LIMIT percent RAMP m/s^2 STATUS)",
+      "host_time_s": 1794747231.518059
+    },
+    {
+      "command": "SUB 1349",
+      "response": "ERR command/range (STOP ENABLE PING SPEED l r PWM l r STREAM 0/1 PID L/R/B kp ki kd LIMIT percent RAMP m/s^2 STATUS)",
+      "host_time_s": 1794747231.5371976
+    },
+    {
+      "command": "STOP",
+      "response": "OK STOP",
+      "host_time_s": 1794747231.5476353
+    },
+    {
+      "command": "ENABLE",
+      "response": "OK ENABLE",
+      "host_time_s": 1794747231.6520693
+    },
+    {
+      "command": "ENABLE",
+      "response": "OK ENABLE",
+      "host_time_s": 1794747231.657089
+    },
+    {
+      "command": "STATUS",
+      "response": "OK enabled=0 fault=1 target=0.000,0.000 limit=95.0 PID_L=400.000,900.000,0.000 PID_R=400.000,900.000,0.000 dt_ms=20.000 speed=0.0000,0.0000 duty=0,0 mode=PID ref=0.0000,0.0000 ramp=0.300 wifi=off",
+      "host_time_s": 1794747232.8304381
+    },
+    {
+      "command": "ENABLE",
+      "response": "OK ENABLE",
+      "host_time_s": 1794747232.8389387
+    },
+    {
+      "command": "STOP",
+      "response": "OK STOP",
+      "host_time_s": 1794747232.850065
+    },
+    {
+      "command": "STATUS",
+      "response": "OK enabled=0 fault=0 target=0.000,0.000 limit=95.0 PID_L=400.000,900.000,0.000 PID_R=400.000,900.000,0.000 dt_ms=20.000 speed=0.0000,0.0000 duty=0,0 mode=PID ref=0.0000,0.0000 ramp=0.300 wifi=off",
+      "host_time_s": 1794747232.9523678
+    },
+    {
+      "command": "STOP",
+      "response": "OK STOP",
+      "host_time_s": 1794747232.9606736
+    },
+    {
+      "command": "STREAM 0",
+      "response": "OK STREAM 0",
+      "host_time_s": 1794747232.971963
+    }
+  ]
+}

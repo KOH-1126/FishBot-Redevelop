@@ -1,0 +1,161 @@
+{
+  "plan": {
+    "name": "bench_pi_both_01",
+    "setup": [
+      "LIMIT 60",
+      "PID B 120 400 0"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "left_target_0.10",
+        "commands": [
+          "SPEED 0.1 0",
+          "ENABLE"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "left_target_0.15",
+        "commands": [
+          "SPEED 0.15 0"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "left_target_0.05",
+        "commands": [
+          "SPEED 0.05 0"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "right_target_0.10",
+        "commands": [
+          "SPEED 0 0.1",
+          "ENABLE"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "right_target_0.15",
+        "commands": [
+          "SPEED 0 0.15"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "right_target_0.05",
+        "commands": [
+          "SPEED 0 0.05"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742029.0217035,
+      "end_host_time_s": 1794742030.0266871
+    },
+    {
+      "label": "left_target_0.10",
+      "commands": [
+        "SPEED 0.1 0",
+        "ENABLE"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794742030.0469818,
+      "end_host_time_s": 1794742035.0656917
+    },
+    {
+      "label": "left_target_0.15",
+      "commands": [
+        "SPEED 0.15 0"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742035.0849466,
+      "end_host_time_s": 1794742039.093393
+    },
+    {
+      "label": "left_target_0.05",
+      "commands": [
+        "SPEED 0.05 0"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742039.1158488,
+      "end_host_time_s": 1794742043.1252418
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742043.1445134,
+      "end_host_time_s": 1794742044.1530676
+    },
+    {
+      "label": "right_target_0.10",
+      "commands": [
+        "SPEED 0 0.1",
+        "ENABLE"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794742044.1760218,
+      "end_host_time_s": 1794742049.1895869
+    },
+    {
+      "label": "right_target_0.15",
+      "commands": [
+        "SPEED 0 0.15"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742049.2092767,
+      "end_host_time_s": 1794742053.217651
+    },
+    {
+      "label": "right_target_0.05",
+      "commands": [
+        "SPEED 0 0.05"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742053.2379594,
+      "end_host_time_s": 1794742057.2471266
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742057.266523,
+      "end_host_time_s": 1794742058.275059
+    }
+  ]
+}

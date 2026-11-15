@@ -1,0 +1,13 @@
+{
+ "name":"ground_03_pi400_900", "condition":"ground",
+ "telemetry_timeout_s":0.5,"max_measured_speed_mps":0.22,
+ "setup":["PID B 400 900 0","LIMIT 70"],
+ "stages":[
+  {"label":"idle","commands":["STOP"],"seconds":1},
+  {"label":"both_target_0.05_start","commands":["SPEED 0.05 0.05","ENABLE"],"seconds":5},
+  {"label":"both_target_0.10","commands":["SPEED 0.10 0.10"],"seconds":5},
+  {"label":"both_target_0.15","commands":["SPEED 0.15 0.15"],"seconds":4},
+  {"label":"both_target_0.05_down","commands":["SPEED 0.05 0.05"],"seconds":4},
+  {"label":"stop","commands":["STOP"],"seconds":2}
+ ]
+}

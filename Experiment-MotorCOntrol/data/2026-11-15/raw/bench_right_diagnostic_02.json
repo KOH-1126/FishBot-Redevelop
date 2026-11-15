@@ -1,0 +1,96 @@
+{
+  "plan": {
+    "name": "bench_right_diagnostic_02",
+    "setup": [
+      "LIMIT 60"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.8
+      },
+      {
+        "label": "right_positive_60",
+        "commands": [
+          "PWM 0 60",
+          "ENABLE"
+        ],
+        "seconds": 0.8
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "right_negative_60",
+        "commands": [
+          "PWM 0 -60",
+          "ENABLE"
+        ],
+        "seconds": 0.8
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.8,
+      "start_host_time_s": 1794741993.536045,
+      "end_host_time_s": 1794741994.3408248
+    },
+    {
+      "label": "right_positive_60",
+      "commands": [
+        "PWM 0 60",
+        "ENABLE"
+      ],
+      "seconds": 0.8,
+      "start_host_time_s": 1794741994.3600478,
+      "end_host_time_s": 1794741995.1786633
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741995.1980562,
+      "end_host_time_s": 1794741996.2081008
+    },
+    {
+      "label": "right_negative_60",
+      "commands": [
+        "PWM 0 -60",
+        "ENABLE"
+      ],
+      "seconds": 0.8,
+      "start_host_time_s": 1794741996.2326083,
+      "end_host_time_s": 1794741997.0463865
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741997.0727458,
+      "end_host_time_s": 1794741998.0829809
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "wifi_preflight", "telemetry_timeout_s": 0.5,
+  "max_measured_speed_mps": 0.18,
+  "stages": [{"label": "stationary_wireless_check", "commands": ["STOP"], "seconds": 3}]
+}

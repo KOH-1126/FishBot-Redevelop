@@ -1,0 +1,114 @@
+{
+  "plan": {
+    "name": "ground_03_pi400_900",
+    "condition": "ground",
+    "telemetry_timeout_s": 0.5,
+    "max_measured_speed_mps": 0.22,
+    "setup": [
+      "PID B 400 900 0",
+      "LIMIT 70"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "both_target_0.05_start",
+        "commands": [
+          "SPEED 0.05 0.05",
+          "ENABLE"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "both_target_0.10",
+        "commands": [
+          "SPEED 0.10 0.10"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "both_target_0.15",
+        "commands": [
+          "SPEED 0.15 0.15"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "both_target_0.05_down",
+        "commands": [
+          "SPEED 0.05 0.05"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 2
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794743366.7539868,
+      "end_host_time_s": 1794743367.771657
+    },
+    {
+      "label": "both_target_0.05_start",
+      "commands": [
+        "SPEED 0.05 0.05",
+        "ENABLE"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794743367.787629,
+      "end_host_time_s": 1794743372.8157747
+    },
+    {
+      "label": "both_target_0.10",
+      "commands": [
+        "SPEED 0.10 0.10"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794743372.8622072,
+      "end_host_time_s": 1794743377.8953454
+    },
+    {
+      "label": "both_target_0.15",
+      "commands": [
+        "SPEED 0.15 0.15"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794743377.9182076,
+      "end_host_time_s": 1794743381.9305556
+    },
+    {
+      "label": "both_target_0.05_down",
+      "commands": [
+        "SPEED 0.05 0.05"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794743381.9643028,
+      "end_host_time_s": 1794743385.981634
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 2,
+      "start_host_time_s": 1794743385.9980943,
+      "end_host_time_s": 1794743388.0250154
+    }
+  ]
+}

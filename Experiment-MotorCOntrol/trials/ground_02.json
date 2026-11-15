@@ -1,0 +1,10 @@
+{
+  "name": "ground_02_010mps", "telemetry_timeout_s": 0.5,
+  "max_measured_speed_mps": 0.18,
+  "setup": ["PID B 400 600 0", "LIMIT 60"],
+  "stages": [
+    {"label": "idle", "commands": ["STOP"], "seconds": 1},
+    {"label": "both_target_0.10", "commands": ["SPEED 0.10 0.10", "ENABLE"], "seconds": 3},
+    {"label": "stop", "commands": ["STOP"], "seconds": 2}
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "plan": {
+    "name": "bench_openloop_01",
+    "setup": [
+      "LIMIT 15"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "left_8",
+        "commands": [
+          "PWM 8 0",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "left_15",
+        "commands": [
+          "PWM 15 0",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "right_8",
+        "commands": [
+          "PWM 0 8",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "right_15",
+        "commands": [
+          "PWM 0 15",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741302.7470498,
+      "end_host_time_s": 1794741303.7556486
+    },
+    {
+      "label": "left_8",
+      "commands": [
+        "PWM 8 0",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741303.7752774,
+      "end_host_time_s": 1794741305.2948294
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741305.3142827,
+      "end_host_time_s": 1794741306.3241446
+    },
+    {
+      "label": "left_15",
+      "commands": [
+        "PWM 15 0",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741306.3489215,
+      "end_host_time_s": 1794741307.8626533
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741307.8888958,
+      "end_host_time_s": 1794741308.8982944
+    },
+    {
+      "label": "right_8",
+      "commands": [
+        "PWM 0 8",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741308.9182143,
+      "end_host_time_s": 1794741310.4364567
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741310.4564435,
+      "end_host_time_s": 1794741311.4652553
+    },
+    {
+      "label": "right_15",
+      "commands": [
+        "PWM 0 15",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741311.488783,
+      "end_host_time_s": 1794741313.0024679
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741313.0290039,
+      "end_host_time_s": 1794741314.0388372
+    }
+  ]
+}

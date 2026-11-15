@@ -1,0 +1,131 @@
+{
+  "plan": {
+    "name": "bench_pi_final_01",
+    "setup": [
+      "LIMIT 60",
+      "PID B 400 600 0"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.8
+      },
+      {
+        "label": "both_target_0.10_start",
+        "commands": [
+          "SPEED 0.10 0.10",
+          "ENABLE"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "both_target_negative_0.10",
+        "commands": [
+          "SPEED -0.10 -0.10",
+          "ENABLE"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "both_target_differential",
+        "commands": [
+          "SPEED 0.05 0.15",
+          "ENABLE"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.8,
+      "start_host_time_s": 1794742258.5595577,
+      "end_host_time_s": 1794742259.3661096
+    },
+    {
+      "label": "both_target_0.10_start",
+      "commands": [
+        "SPEED 0.10 0.10",
+        "ENABLE"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742259.3875918,
+      "end_host_time_s": 1794742263.4003007
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742263.419921,
+      "end_host_time_s": 1794742264.4285903
+    },
+    {
+      "label": "both_target_negative_0.10",
+      "commands": [
+        "SPEED -0.10 -0.10",
+        "ENABLE"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742264.4495218,
+      "end_host_time_s": 1794742268.4626603
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742268.4882317,
+      "end_host_time_s": 1794742269.499016
+    },
+    {
+      "label": "both_target_differential",
+      "commands": [
+        "SPEED 0.05 0.15",
+        "ENABLE"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742269.5185654,
+      "end_host_time_s": 1794742273.5369174
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742273.5569735,
+      "end_host_time_s": 1794742274.5656364
+    }
+  ]
+}

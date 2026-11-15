@@ -1,0 +1,111 @@
+{
+  "plan": {
+    "name": "bench_pi_dual_02",
+    "setup": [
+      "LIMIT 60",
+      "PID B 400 600 0"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "both_target_0.05_start",
+        "commands": [
+          "SPEED 0.05 0.05",
+          "ENABLE"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "both_target_0.10",
+        "commands": [
+          "SPEED 0.10 0.10"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "both_target_0.15",
+        "commands": [
+          "SPEED 0.15 0.15"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "both_target_0.05_down",
+        "commands": [
+          "SPEED 0.05 0.05"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742193.8971987,
+      "end_host_time_s": 1794742194.902453
+    },
+    {
+      "label": "both_target_0.05_start",
+      "commands": [
+        "SPEED 0.05 0.05",
+        "ENABLE"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794742194.9243605,
+      "end_host_time_s": 1794742199.9370487
+    },
+    {
+      "label": "both_target_0.10",
+      "commands": [
+        "SPEED 0.10 0.10"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742199.9566078,
+      "end_host_time_s": 1794742203.964947
+    },
+    {
+      "label": "both_target_0.15",
+      "commands": [
+        "SPEED 0.15 0.15"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742203.9853714,
+      "end_host_time_s": 1794742207.9943461
+    },
+    {
+      "label": "both_target_0.05_down",
+      "commands": [
+        "SPEED 0.05 0.05"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794742208.0136364,
+      "end_host_time_s": 1794742212.0220997
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794742212.0455441,
+      "end_host_time_s": 1794742213.0545497
+    }
+  ]
+}

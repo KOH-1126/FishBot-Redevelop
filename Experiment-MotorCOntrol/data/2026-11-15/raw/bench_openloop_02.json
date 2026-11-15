@@ -1,0 +1,232 @@
+{
+  "plan": {
+    "name": "bench_openloop_02",
+    "setup": [
+      "LIMIT 30"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.6
+      },
+      {
+        "label": "left_20",
+        "commands": [
+          "PWM 20 0",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.7
+      },
+      {
+        "label": "left_25",
+        "commands": [
+          "PWM 25 0",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.7
+      },
+      {
+        "label": "left_30",
+        "commands": [
+          "PWM 30 0",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.7
+      },
+      {
+        "label": "right_20",
+        "commands": [
+          "PWM 0 20",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.7
+      },
+      {
+        "label": "right_25",
+        "commands": [
+          "PWM 0 25",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.7
+      },
+      {
+        "label": "right_30",
+        "commands": [
+          "PWM 0 30",
+          "ENABLE"
+        ],
+        "seconds": 1.5
+      },
+      {
+        "label": "coast",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 0.7
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.6,
+      "start_host_time_s": 1794741470.212778,
+      "end_host_time_s": 1794741470.8176098
+    },
+    {
+      "label": "left_20",
+      "commands": [
+        "PWM 20 0",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741470.837474,
+      "end_host_time_s": 1794741472.3556423
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.7,
+      "start_host_time_s": 1794741472.3753433,
+      "end_host_time_s": 1794741473.085152
+    },
+    {
+      "label": "left_25",
+      "commands": [
+        "PWM 25 0",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741473.1089523,
+      "end_host_time_s": 1794741474.6226304
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.7,
+      "start_host_time_s": 1794741474.6490757,
+      "end_host_time_s": 1794741475.358238
+    },
+    {
+      "label": "left_30",
+      "commands": [
+        "PWM 30 0",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741475.3773613,
+      "end_host_time_s": 1794741476.8955264
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.7,
+      "start_host_time_s": 1794741476.9154024,
+      "end_host_time_s": 1794741477.6249473
+    },
+    {
+      "label": "right_20",
+      "commands": [
+        "PWM 0 20",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741477.6489172,
+      "end_host_time_s": 1794741479.1626973
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.7,
+      "start_host_time_s": 1794741479.189412,
+      "end_host_time_s": 1794741479.8987894
+    },
+    {
+      "label": "right_25",
+      "commands": [
+        "PWM 0 25",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741479.918593,
+      "end_host_time_s": 1794741481.4368408
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.7,
+      "start_host_time_s": 1794741481.4564195,
+      "end_host_time_s": 1794741482.1650255
+    },
+    {
+      "label": "right_30",
+      "commands": [
+        "PWM 0 30",
+        "ENABLE"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741482.188916,
+      "end_host_time_s": 1794741483.702605
+    },
+    {
+      "label": "coast",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.7,
+      "start_host_time_s": 1794741483.7290628,
+      "end_host_time_s": 1794741484.4382472
+    }
+  ]
+}

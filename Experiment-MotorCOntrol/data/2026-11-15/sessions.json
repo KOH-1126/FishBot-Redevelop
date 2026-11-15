@@ -1,0 +1,293 @@
+[
+  {
+    "name": "bench_openloop_01",
+    "frames": 575,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_openloop_02",
+    "frames": 721,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_openloop_03",
+    "frames": 500,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_pi_both_01",
+    "frames": 1474,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_pi_dual_01",
+    "frames": 1455,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_pi_dual_02",
+    "frames": 968,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_pi_final_01",
+    "frames": 811,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_pi_left_01",
+    "frames": 390,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_right_confirm_01",
+    "frames": 215,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "bench_right_diagnostic_02",
+    "frames": 237,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_01_005mps",
+    "frames": 319,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_02_010mps",
+    "frames": 322,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_03_pi400_900",
+    "frames": 1077,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_04_final_pi400_900",
+    "frames": 775,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_05_020_limit70",
+    "frames": 369,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_06_025_limit85",
+    "frames": 372,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_07_030_limit95",
+    "frames": 372,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_08_035_limit100",
+    "frames": 370,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_09_040_limit100",
+    "frames": 370,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_10_045_limit100",
+    "frames": 390,
+    "columns": 15,
+    "sequence_gaps": 2,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_11_ramp_smoke",
+    "frames": 420,
+    "columns": 18,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_12_ramp030_target040",
+    "frames": 505,
+    "columns": 18,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_profile_apply",
+    "frames": 40,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_profile_apply_20261115_200406_951685",
+    "frames": 41,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ground_profile_apply_20261115_203623_991598",
+    "frames": 43,
+    "columns": 18,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "ramp_usb_preflight",
+    "frames": 52,
+    "columns": 18,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "release_wifi_off_preflight",
+    "frames": 91,
+    "columns": 18,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0,
+      1
+    ]
+  },
+  {
+    "name": "usb_preflight",
+    "frames": 152,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  },
+  {
+    "name": "wifi_preflight",
+    "frames": 162,
+    "columns": 15,
+    "sequence_gaps": 0,
+    "counter_resets": 0,
+    "faults": [
+      0
+    ]
+  }
+]

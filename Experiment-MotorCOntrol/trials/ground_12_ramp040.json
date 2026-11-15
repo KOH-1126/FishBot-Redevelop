@@ -1,0 +1,11 @@
+{
+ "name":"ground_12_ramp030_target040", "condition":"ground with internal reference ramp",
+ "telemetry_timeout_s":0.5,"max_measured_speed_mps":0.49,
+ "setup":["PID B 400 900 0","LIMIT 100","RAMP 0.3"],
+ "stages":[
+  {"label":"idle","commands":["STOP"],"seconds":1},
+  {"label":"both_target_0.40_ramped","commands":["SPEED 0.40 0.40","ENABLE"],"seconds":5},
+  {"label":"both_target_0_soft_stop","commands":["SPEED 0 0"],"seconds":2.5},
+  {"label":"stop","commands":["STOP"],"seconds":1}
+ ]
+}

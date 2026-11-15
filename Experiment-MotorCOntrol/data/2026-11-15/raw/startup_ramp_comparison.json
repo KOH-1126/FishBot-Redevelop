@@ -1,0 +1,22 @@
+{
+  "left": {
+    "step": {
+      "first_pwm_pct": 100.0,
+      "max_100ms_filtered_wheel_acceleration_proxy_mps2": 2.9703092249428353
+    },
+    "ramp": {
+      "first_pwm_pct": 3.0,
+      "max_100ms_filtered_wheel_acceleration_proxy_mps2": 0.4932261406738728
+    }
+  },
+  "right": {
+    "step": {
+      "first_pwm_pct": 100.0,
+      "max_100ms_filtered_wheel_acceleration_proxy_mps2": 2.8789803853849087
+    },
+    "ramp": {
+      "first_pwm_pct": 3.0,
+      "max_100ms_filtered_wheel_acceleration_proxy_mps2": 0.5453157165918475
+    }
+  }
+}

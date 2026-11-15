@@ -1,0 +1,10 @@
+{
+ "name":"ground_05_020_limit70", "condition":"ground",
+ "telemetry_timeout_s":0.5,"max_measured_speed_mps":0.28,
+ "setup":["PID B 400 900 0","LIMIT 70"],
+ "stages":[
+  {"label":"idle","commands":["STOP"],"seconds":1},
+  {"label":"both_target_0.20","commands":["SPEED 0.20 0.20","ENABLE"],"seconds":4},
+  {"label":"stop","commands":["STOP"],"seconds":2}
+ ]
+}

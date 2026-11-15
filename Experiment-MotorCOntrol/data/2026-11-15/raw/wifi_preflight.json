@@ -1,0 +1,27 @@
+{
+  "plan": {
+    "name": "wifi_preflight",
+    "telemetry_timeout_s": 0.5,
+    "max_measured_speed_mps": 0.18,
+    "stages": [
+      {
+        "label": "stationary_wireless_check",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 3
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "stationary_wireless_check",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 3,
+      "start_host_time_s": 1794742941.7911136,
+      "end_host_time_s": 1794742944.8001547
+    }
+  ]
+}

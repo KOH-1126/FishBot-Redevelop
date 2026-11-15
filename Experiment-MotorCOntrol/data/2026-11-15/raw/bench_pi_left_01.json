@@ -1,0 +1,63 @@
+{
+  "plan": {
+    "name": "bench_pi_left_01",
+    "setup": [
+      "LIMIT 50",
+      "PID L 120 200 0"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "left_target_0.10",
+        "commands": [
+          "SPEED 0.10 0",
+          "ENABLE"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1.5
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741567.1993322,
+      "end_host_time_s": 1794741568.2037108
+    },
+    {
+      "label": "left_target_0.10",
+      "commands": [
+        "SPEED 0.10 0",
+        "ENABLE"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794741568.2229652,
+      "end_host_time_s": 1794741573.2410054
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1.5,
+      "start_host_time_s": 1794741573.2600844,
+      "end_host_time_s": 1794741574.7700942
+    }
+  ]
+}

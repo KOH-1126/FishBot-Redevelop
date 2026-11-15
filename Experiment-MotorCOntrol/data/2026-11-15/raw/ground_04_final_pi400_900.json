@@ -1,0 +1,100 @@
+{
+  "plan": {
+    "name": "ground_04_final_pi400_900",
+    "condition": "ground",
+    "telemetry_timeout_s": 0.5,
+    "max_measured_speed_mps": 0.22,
+    "setup": [
+      "PID B 400 900 0",
+      "LIMIT 70"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "both_target_0.10_start",
+        "commands": [
+          "SPEED 0.10 0.10",
+          "ENABLE"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 2
+      },
+      {
+        "label": "both_target_negative_0.10",
+        "commands": [
+          "SPEED -0.10 -0.10",
+          "ENABLE"
+        ],
+        "seconds": 5
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 2
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794743473.8333917,
+      "end_host_time_s": 1794743474.848735
+    },
+    {
+      "label": "both_target_0.10_start",
+      "commands": [
+        "SPEED 0.10 0.10",
+        "ENABLE"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794743474.8780293,
+      "end_host_time_s": 1794743479.901022
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 2,
+      "start_host_time_s": 1794743479.9235148,
+      "end_host_time_s": 1794743481.992245
+    },
+    {
+      "label": "both_target_negative_0.10",
+      "commands": [
+        "SPEED -0.10 -0.10",
+        "ENABLE"
+      ],
+      "seconds": 5,
+      "start_host_time_s": 1794743482.012528,
+      "end_host_time_s": 1794743487.038837
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 2,
+      "start_host_time_s": 1794743487.0603304,
+      "end_host_time_s": 1794743489.0717444
+    }
+  ]
+}

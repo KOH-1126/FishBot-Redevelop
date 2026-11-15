@@ -1,0 +1,66 @@
+{
+  "plan": {
+    "name": "ground_08_035_limit100",
+    "condition": "ground",
+    "telemetry_timeout_s": 0.5,
+    "max_measured_speed_mps": 0.44,
+    "setup": [
+      "PID B 400 900 0",
+      "LIMIT 100"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "both_target_0.35",
+        "commands": [
+          "SPEED 0.35 0.35",
+          "ENABLE"
+        ],
+        "seconds": 4
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 2
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794743963.6761847,
+      "end_host_time_s": 1794743964.687236
+    },
+    {
+      "label": "both_target_0.35",
+      "commands": [
+        "SPEED 0.35 0.35",
+        "ENABLE"
+      ],
+      "seconds": 4,
+      "start_host_time_s": 1794743964.6994066,
+      "end_host_time_s": 1794743968.7349148
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 2,
+      "start_host_time_s": 1794743968.7496314,
+      "end_host_time_s": 1794743970.761376
+    }
+  ]
+}

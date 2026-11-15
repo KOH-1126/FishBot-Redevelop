@@ -1,0 +1,20 @@
+{
+  "name": "ground_profile_high_apply",
+  "condition": "ground configuration only",
+  "telemetry_timeout_s": 0.5,
+  "max_measured_speed_mps": 0.5,
+  "setup": [
+    "PID B 400 900 0",
+    "LIMIT 100",
+    "RAMP 0.3"
+  ],
+  "stages": [
+    {
+      "label": "parameters_only_no_motion",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 0.5
+    }
+  ]
+}

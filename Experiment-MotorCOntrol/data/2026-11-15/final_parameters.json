@@ -1,0 +1,80 @@
+{
+  "release_label": "2026-11-15-wheel-control-wifi-off",
+  "units": {
+    "velocity": "m/s",
+    "time": "s",
+    "duty": "percent points",
+    "reference_rate": "m/s^2"
+  },
+  "pid_left": [
+    400.0,
+    900.0,
+    0.0
+  ],
+  "pid_right": [
+    400.0,
+    900.0,
+    0.0
+  ],
+  "duty_limit_pct": 95.0,
+  "reference_rate_mps2": 0.3,
+  "velocity_filter_tau_s": 0.04,
+  "max_command_speed_mps": 0.45,
+  "recommended_normal_max_mps": 0.35,
+  "control_period_ms": 20,
+  "command_timeout_ms": 1000,
+  "meters_per_tick": [
+    0.000103323562367,
+    0.000103323562367
+  ],
+  "encoder_pins": [
+    [
+      32,
+      33
+    ],
+    [
+      26,
+      25
+    ]
+  ],
+  "motor_pins": [
+    [
+      22,
+      23
+    ],
+    [
+      12,
+      13
+    ]
+  ],
+  "debug_wifi_enabled": false,
+  "debug_wifi_code_retained": true,
+  "private_station_config_retained": true,
+  "normal_firmware_sha256": "20ad4330973254d013fd9f10baff613e1e8ea9234b1eff90be55cb79b8573cd0",
+  "normal_app_binary_bytes": 327232,
+  "source_sha256": {
+    "src/main.cpp": "832f68dc79a5f08273f7d82e2bc3b370561fa5a6da7acd3958d656120ed816fa",
+    "platformio.ini": "90db210ca8e0ee1c18a4b6e2fb6b6ed74eb8382a7eec4b60e9ea09754403e840",
+    "include/RobotConfig.hpp": "1ebee999d4c394358047f23d1f901f272c874b5369688f09a6d912435b8b068a",
+    "include/DebugConfig.hpp": "b61924777e942770dcc551801eb5b25eb498056d2cfa4be8d33cd8fdac050a6b",
+    "lib/PidController/PidController.cpp": "c34172ea4e924d1a540ad0cd785a114c4741ade87a4f09ced848050460cd7e1e",
+    "lib/PidController/PidController.hpp": "31b09aab617f93973cc14fdbc3857d99263227d29fb56456a380b791e9dfee19",
+    "lib/SpeedRamp/SpeedRamp.hpp": "fa018118331216a38493eaf7428295b94560fddb2e4fdfaa78efc23c412b33fa",
+    "lib/WheelControl/WheelControl.cpp": "77c28f1dcb15f1972575acec8d607dc9a3a263b78377a9c83faccdcbf4f741e7",
+    "lib/WheelControl/WheelControl.hpp": "cbe0db76f539e5c9f27df5fa65b790fb4b4b06f6bf4b6d08a1c968a158a532b3"
+  },
+  "validation_scope": {
+    "historical_forward_mps": [
+      0.05,
+      0.45
+    ],
+    "historical_reverse_mps": [
+      -0.1
+    ],
+    "ramped_ground_targets_mps": [
+      0.1,
+      0.4
+    ],
+    "release_check": "zero-output interface/watchdog check; no new powered-motion trial after module extraction"
+  }
+}

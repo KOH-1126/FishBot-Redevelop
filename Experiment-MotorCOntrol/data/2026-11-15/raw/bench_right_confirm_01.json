@@ -1,0 +1,62 @@
+{
+  "plan": {
+    "name": "bench_right_confirm_01",
+    "setup": [
+      "LIMIT 50"
+    ],
+    "stages": [
+      {
+        "label": "idle",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      },
+      {
+        "label": "right_only_50",
+        "commands": [
+          "PWM 0 50",
+          "ENABLE"
+        ],
+        "seconds": 2
+      },
+      {
+        "label": "stop",
+        "commands": [
+          "STOP"
+        ],
+        "seconds": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "idle",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741623.4516847,
+      "end_host_time_s": 1794741624.4564915
+    },
+    {
+      "label": "right_only_50",
+      "commands": [
+        "PWM 0 50",
+        "ENABLE"
+      ],
+      "seconds": 2,
+      "start_host_time_s": 1794741624.4756048,
+      "end_host_time_s": 1794741626.4936697
+    },
+    {
+      "label": "stop",
+      "commands": [
+        "STOP"
+      ],
+      "seconds": 1,
+      "start_host_time_s": 1794741626.513105,
+      "end_host_time_s": 1794741627.5228
+    }
+  ]
+}
