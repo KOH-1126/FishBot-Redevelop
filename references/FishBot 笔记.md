@@ -39,15 +39,15 @@ colcon build
 
 手机热点下：
 
-服务器（Ubuntu22.04）IP: 10.58.106.75
+服务器（Ubuntu22.04）IP: 10.140.56.75
 
 ​	micro-ROS Agent Port: 8888
 
 ​	laser Port: 8889
 
-主控板IP: 10.58.106.99
+主控板IP: 10.140.56.99
 
-雷达转接板IP: 10.58.106.26
+雷达转接板IP: 10.140.56.26
 
 
 
@@ -98,3 +98,62 @@ tick计数一圈： 左侧1977.6 右侧1975.1
 主控板：ESP32-WROOM-32E
 
 雷达转接板：ESP-12F
+
+
+
+# 正逆运动学
+
+几何尺寸：
+
+轮子直径 D=65mm，以下公式中的轮子半径 r=D/2=32.5mm；两轮中点到单侧轮子的距离 l=87mm，两轮间距 2l=174mm。
+
+参考资料：EE6221 Mobile Robot
+
+机器人机体坐标系R与惯性坐标系转换关系：
+$$
+\begin{equation*}
+\begin{pmatrix}
+\dot{x}\\
+\dot{y}\\
+\dot{\theta }
+\end{pmatrix} =\begin{pmatrix}
+\cos \theta  & -\sin \theta  & \\
+\sin \theta  & \cos \theta  & \\
+ &  & 1
+\end{pmatrix}\begin{pmatrix}
+\dot{x}_{R}\\
+\dot{y}_{R}\\
+\dot{\theta }
+\end{pmatrix}
+\end{equation*}
+$$
+下标为1的角速度是右轮转速，下标为2的角速度是左轮转速
+
+ ## 正运动学
+
+$$
+\begin{gather*}
+\dot{x}_{R} =\frac{r}{2}(\dot{\phi }_{1} +\dot{\phi }_{2})\\
+\dot{\theta } =\frac{r}{2l}(\dot{\phi }_{1} -\dot{\phi }_{2})
+\end{gather*}
+$$
+
+## 逆运动学
+
+$$
+\begin{gather*}
+\dot{\phi }_{1} =\frac{\dot{x}_{R} +l\dot{\theta }}{r}\\
+\dot{\phi }_{2} =\frac{\dot{x}_{R} -l\dot{\theta }}{r}\\
+\end{gather*}
+$$
+
+## 里程计线性插值
+
+$$
+\begin{align}
+x_{k+1} &= x_{k} + \dot{x}_k\cdot\Delta t \\
+y_{k+1} &= y_{k} + \dot{y}_k\cdot\Delta t \\
+\theta_{k+1} &= \theta_{k} + \dot{\theta}_k\cdot\Delta t
+\end{align}
+$$
+

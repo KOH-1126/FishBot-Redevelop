@@ -1,0 +1,442 @@
+<?xml version="1.0"?>
+<robot name="fishbot">
+  <!-- SI units. +X forward, +Y left, +Z up. base_link is the estimated COM, 45 mm above ground and 15 mm ahead of the wheel axle. See README.md for measured versus estimated dimensions. -->
+  <material name="chassis">
+    <color rgba="0.08 0.56 0.59 1" />
+  </material>
+  <material name="rubber">
+    <color rgba="0.12 0.15 0.20 1" />
+  </material>
+  <material name="metal">
+    <color rgba="0.78 0.83 0.86 1" />
+  </material>
+  <material name="pcb">
+    <color rgba="0.10 0.38 0.30 1" />
+  </material>
+  <material name="battery">
+    <color rgba="0.99 0.58 0.16 1" />
+  </material>
+  <material name="laser">
+    <color rgba="0.88 0.92 0.94 1" />
+  </material>
+  <material name="imu">
+    <color rgba="1 0.72 0.20 1" />
+  </material>
+  <material name="upper_deck"><color rgba="0.09 0.22 0.38 1" /></material>
+  <material name="motor"><color rgba="0.38 0.45 0.51 1" /></material>
+  <material name="rim"><color rgba="0.96 0.68 0.25 1" /></material>
+  <link name="base_footprint" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.85" />
+      <inertia ixx="0.0019" iyy="0.0024" izz="0.0038" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="lower_chassis_visual">
+      <origin xyz="-0.015 0 -0.0255" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://fishbot_description/meshes/chassis.stl" />
+      </geometry>
+      <material name="chassis" />
+    </visual>
+    <collision name="rear_collision_collision">
+      <origin xyz="-0.061 0 -0.0255" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.18 0.003" />
+      </geometry>
+    </collision>
+    <collision name="middle_collision_collision">
+      <origin xyz="-0.015 0 -0.0255" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.128 0.003" />
+      </geometry>
+    </collision>
+    <collision name="nose_collision_collision">
+      <origin xyz="0.0575 0 -0.0255" rpy="0 0 0" />
+      <geometry>
+        <box size="0.075 0.15 0.003" />
+      </geometry>
+    </collision>
+    <visual name="upper_deck_visual">
+      <origin xyz="-0.024 0 0.0055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.096 0.124 0.003" />
+      </geometry>
+      <material name="upper_deck" />
+    </visual>
+    <collision name="upper_deck_collision">
+      <origin xyz="-0.024 0 0.0055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.096 0.124 0.003" />
+      </geometry>
+    </collision>
+    <visual name="deck_post_-0.048_-0.052_visual">
+      <origin xyz="-0.063 -0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="deck_post_-0.048_-0.052_collision">
+      <origin xyz="-0.063 -0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+    </collision>
+    <visual name="deck_post_-0.048_0.052_visual">
+      <origin xyz="-0.063 0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="deck_post_-0.048_0.052_collision">
+      <origin xyz="-0.063 0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+    </collision>
+    <visual name="deck_post_0.03_-0.052_visual">
+      <origin xyz="0.015 -0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="deck_post_0.03_-0.052_collision">
+      <origin xyz="0.015 -0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+    </collision>
+    <visual name="deck_post_0.03_0.052_visual">
+      <origin xyz="0.015 0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="deck_post_0.03_0.052_collision">
+      <origin xyz="0.015 0.052 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.028" />
+      </geometry>
+    </collision>
+    <visual name="motor_-0.048_visual">
+      <origin xyz="-0.015 -0.048 -0.01" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.028 0.025" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision name="motor_-0.048_collision">
+      <origin xyz="-0.015 -0.048 -0.01" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.028 0.025" />
+      </geometry>
+    </collision>
+    <visual name="motor_0.048_visual">
+      <origin xyz="-0.015 0.048 -0.01" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.028 0.025" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision name="motor_0.048_collision">
+      <origin xyz="-0.015 0.048 -0.01" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.028 0.025" />
+      </geometry>
+    </collision>
+    <visual name="battery_visual">
+      <origin xyz="0.058 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06 0.085 0.012" />
+      </geometry>
+      <material name="battery" />
+    </visual>
+    <collision name="battery_collision">
+      <origin xyz="0.058 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06 0.085 0.012" />
+      </geometry>
+    </collision>
+    <visual name="controller_visual">
+      <origin xyz="0.058 0 0.0036" rpy="0 0 0" />
+      <geometry>
+        <box size="0.058 0.085 0.002" />
+      </geometry>
+      <material name="pcb" />
+    </visual>
+    <collision name="controller_collision">
+      <origin xyz="0.058 0 0.0036" rpy="0 0 0" />
+      <geometry>
+        <box size="0.058 0.085 0.002" />
+      </geometry>
+    </collision>
+    <visual name="board_post_0.048_-0.037_visual">
+      <origin xyz="0.033 -0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="board_post_0.048_-0.037_collision">
+      <origin xyz="0.033 -0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+    </collision>
+    <visual name="board_post_0.048_0.037_visual">
+      <origin xyz="0.033 0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="board_post_0.048_0.037_collision">
+      <origin xyz="0.033 0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+    </collision>
+    <visual name="board_post_0.098_-0.037_visual">
+      <origin xyz="0.083 -0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="board_post_0.098_-0.037_collision">
+      <origin xyz="0.083 -0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+    </collision>
+    <visual name="board_post_0.098_0.037_visual">
+      <origin xyz="0.083 0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="board_post_0.098_0.037_collision">
+      <origin xyz="0.083 0.037 -0.0107" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.002" length="0.0266" />
+      </geometry>
+    </collision>
+    <visual name="rear_electronics_visual">
+      <origin xyz="-0.027 0.037 0.0105" rpy="0 0 0" />
+      <geometry>
+        <box size="0.048 0.036 0.007" />
+      </geometry>
+      <material name="pcb" />
+    </visual>
+    <collision name="rear_electronics_collision">
+      <origin xyz="-0.027 0.037 0.0105" rpy="0 0 0" />
+      <geometry>
+        <box size="0.048 0.036 0.007" />
+      </geometry>
+    </collision>
+    <visual name="laser_mount_visual">
+      <origin xyz="-0.024 0 0.049" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.075 0.003" />
+      </geometry>
+      <material name="upper_deck" />
+    </visual>
+    <collision name="laser_mount_collision">
+      <origin xyz="-0.024 0 0.049" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.075 0.003" />
+      </geometry>
+    </collision>
+    <visual name="laser_post_-0.037_-0.028_visual">
+      <origin xyz="-0.052 -0.028 0.02725" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.0405" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="laser_post_-0.037_-0.028_collision">
+      <origin xyz="-0.052 -0.028 0.02725" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.0405" />
+      </geometry>
+    </collision>
+    <visual name="laser_post_-0.037_0.028_visual">
+      <origin xyz="-0.052 0.028 0.02725" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.0405" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="laser_post_-0.037_0.028_collision">
+      <origin xyz="-0.052 0.028 0.02725" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.0405" />
+      </geometry>
+    </collision>
+    <visual name="laser_post_0.02_0_visual">
+      <origin xyz="0.005 0 0.02725" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.0405" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="laser_post_0.02_0_collision">
+      <origin xyz="0.005 0 0.02725" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0025" length="0.0405" />
+      </geometry>
+    </collision>
+    <visual name="caster_mount_visual">
+      <origin xyz="0.09 0 -0.031" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.012" length="0.008" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision name="caster_mount_collision">
+      <origin xyz="0.09 0 -0.031" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.012" length="0.008" />
+      </geometry>
+    </collision>
+    <visual name="caster_ball_visual">
+      <origin xyz="0.09 0 -0.035" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision name="caster_ball_collision">
+      <origin xyz="0.09 0 -0.035" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.045" rpy="0 0 0" />
+  </joint>
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.075" />
+      <inertia ixx="2.43609375e-05" iyy="3.9609375e-05" izz="2.43609375e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="tire_visual">
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.0325" length="0.027" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision name="tire_collision">
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.0325" length="0.027" />
+      </geometry>
+    </collision>
+    <visual name="hub_visual">
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.023" length="0.028" />
+      </geometry>
+      <material name="rim" />
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="left_wheel" />
+    <origin xyz="-0.015 0.087 -0.0125" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.075" />
+      <inertia ixx="2.43609375e-05" iyy="3.9609375e-05" izz="2.43609375e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="tire_visual">
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.0325" length="0.027" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision name="tire_collision">
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.0325" length="0.027" />
+      </geometry>
+    </collision>
+    <visual name="hub_visual">
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.023" length="0.028" />
+      </geometry>
+      <material name="rim" />
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="right_wheel" />
+    <origin xyz="-0.015 -0.087 -0.0125" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="laser_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia ixx="2.956e-05" iyy="2.956e-05" izz="5.4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="laser_body_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.03" length="0.016" />
+      </geometry>
+      <material name="laser" />
+    </visual>
+    <collision name="laser_body_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.03" length="0.016" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="laser_link" />
+    <!-- MiniV1 zero ray: rearward, 12 deg toward vehicle left; sensor +Z points down.
+         R = Rz(168 deg) * Rx(180 deg). The ROS driver reverses firmware wire bins
+         to express scan angles about this downward +Z without double mirroring. -->
+    <origin xyz="-0.024 0 0.06065" rpy="3.141592653589793 0 2.9321531433504737" />
+  </joint>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="3e-08" iyy="3e-08" izz="5e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="imu_chip_visual">
+      <origin xyz="0 0 0.001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.008 0.002" />
+      </geometry>
+      <material name="imu" />
+    </visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <!-- references/IMU.png: 37 mm forward of the upper deck front edge (x=24 mm),
+         56 mm from its image-left / vehicle-right edge (y=-62 mm).
+         Origin stays on the PCB top surface; chip height and axes are unmeasured. -->
+    <origin xyz="0.061 -0.006 0.0046" rpy="0 0 0" />
+  </joint>
+</robot>

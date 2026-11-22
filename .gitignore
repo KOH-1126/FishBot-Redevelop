@@ -1,5 +1,22 @@
 # PlatformIO build output and downloaded dependencies
 .pio/
+.pioenvs/
+.piolibdeps/
+
+# ROS 2 workspace build output
+build/
+install/
+log/
+.agent_ws/
+*.egg-info/
+
+# CMake build output (including builds outside colcon)
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
 
 # Local VS Code state (keep shareable settings such as extensions.json)
 *.code-workspace
@@ -7,24 +24,48 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch/
+.vscode/.ropeproject/
+.idea/
 
 # Python caches and local environments
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+dist/
 .venv/
 venv/
+env/
+ENV/
 
 # Local credentials and temporary captures
 WifiSecrets.hpp
+UpdateSecrets.hpp
 .env
 .env.*
 !.env.example
 !.env.sample
 captures/
+*.log
+
+# Keep experiment data, meshes, maps, reference documents and secret templates.
+# If recordings are only for local debugging, optionally enable:
+# *.bag
+# *.db3
+# *.db3-shm
+# *.db3-wal
+# *.mcap
 
 # Operating system and editor temporary files
 .DS_Store
 Thumbs.db
+Desktop.ini
 *.swp
+*.swo
 *~
