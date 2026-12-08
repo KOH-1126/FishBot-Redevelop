@@ -3,6 +3,8 @@
 #include "WheelControl.hpp"
 #include "RosOdometry.hpp"
 #include "AgentDiscovery.hpp"
+#include "Gyro.hpp"
+#include "ImuCalibration.hpp"
 #include <Arduino.h>
 #include <micro_ros_platformio.h>
 #include <rcl/rcl.h>
@@ -100,6 +102,21 @@ void discover_agent(uint32_t now) {
 
 void consume(rcl_ret_t result) {
   if (result != RCL_RET_OK) rcl_reset_error();
+}
+
+void sample_imu(void *) {
+  Gyro::begin();
+  while (true) {
+    Gyro::Sample sample;
+    if (Gyro::poll(sample)) {
+      // The gyro and the chassis share +Z. Only local yaw estimation uses this sample.
+      constexpr size_t z = 2;
+      const double raw = sample.counts[z] * sample.radiansPerSecondPerCount;
+      const double angularZ = (raw - ImuCalibration::gyroBiasRadS[z]) / ImuCalibration::gyroScale[z];
+      WheelControl::updateGyro(angularZ, static_cast<uint64_t>(sample.timeUs));
+    }
+    delay(1);
+  }
 }
 
 void on_command(const void *message) {
@@ -202,6 +219,10 @@ bool create_entities() {
 
 namespace MicroRos {
 void begin() {
+  if (Config::odomHeadingMode != Config::HeadingMode::Encoder &&
+      xTaskCreatePinnedToCore(sample_imu, "imu", 4096, nullptr, 2, nullptr, 1) != pdPASS) {
+    Serial.println("Failed to start IMU sampling task");
+  }
   if (!fallback_agent.fromString(MICRO_ROS_AGENT_IP) || !strlen(WIFI_STA_SSID) ||
       MICRO_ROS_AGENT_PORT < 1024 || MICRO_ROS_AGENT_PORT > 65535) {
     Serial.println("Invalid Wi-Fi / Agent configuration; check include/WifiSecrets.hpp");
@@ -287,7 +308,7 @@ void update() {
     } else if (!connected && available) {
       connected = create_entities();
       if (connected) {
-        Serial.println("micro-ROS connected: /cmd_vel (Twist), /odom (Odometry)");
+        Serial.println("micro-ROS connected: /cmd_vel, /odom");
       } else {
         Serial.println("ROS entity creation failed; retrying");
         destroy_entities();

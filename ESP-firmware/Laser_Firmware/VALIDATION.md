@@ -10,7 +10,7 @@ GPIO4/5 不输出电机 PWM；输出为 720 格的 ROS 2 LaserScan，默认采�
 
 ## 清理后的实机回归
 
-使用 `tools/verify_ros.py --seconds 30 --warmup 15 --output data/ros_verified.json`。
+使用 `tools/verify_ros.py --seconds 30 --warmup 15 --output ../../data/local/lidar/ros_verified.json`。
 测试在 ROS 域 74 隔离运行，结束后自动关闭测试进程。
 
 | 指标 | 结果 |

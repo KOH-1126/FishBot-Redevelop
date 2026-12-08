@@ -1,0 +1,7 @@
+{
+  "name": "FishBotGyro",
+  "version": "1.0.0",
+  "description": "Shared FishBot gyroscope sampling for calibration and main firmware",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}

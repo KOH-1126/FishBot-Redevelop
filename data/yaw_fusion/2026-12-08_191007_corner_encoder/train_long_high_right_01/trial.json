@@ -1,0 +1,10 @@
+{
+  "phase": "train",
+  "odom_mode": "encoder",
+  "status": "complete",
+  "rate_rad_s": -1.2,
+  "duration_s": 3.35,
+  "nominal_angle_deg": null,
+  "imu_stop_target_deg": 63.0,
+  "stop_reason": "imu_target"
+}

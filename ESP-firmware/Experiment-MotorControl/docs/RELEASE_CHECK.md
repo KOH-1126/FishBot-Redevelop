@@ -21,6 +21,6 @@
 
 ## 入口
 
-- [算法](CONTROL_ALGORITHM.md)、[API](CONTROL_API.md)、[数据](../data/2026-11-15/README.md)。
-- 原始板测：data/2026-11-15/raw/release_wifi_off_preflight.csv及.json。
+- [算法](CONTROL_ALGORITHM.md)、[API](CONTROL_API.md)、[数据](../../../data/motor_control/2026-11-15/README.md)。
+- 原始板测见 [CSV](../../../data/motor_control/2026-11-15/raw/release_wifi_off_preflight.csv) 和 [JSON](../../../data/motor_control/2026-11-15/raw/release_wifi_off_preflight.json)。
 - 可重复零输出检查：`~/.platformio/penv/bin/python tools/check_release.py`。

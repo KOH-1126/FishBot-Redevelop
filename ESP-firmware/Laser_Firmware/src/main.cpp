@@ -118,7 +118,7 @@ void sendStatus() {
   int n = snprintf(msg, sizeof(msg),
     "MLST{\"firmware\":\"m1c1-udp-1\",\"model\":\"MiniV1\",\"boot\":%lu,\"ip\":\"%s\","
     "\"uptime_ms\":%lu,\"rssi\":%d,\"heap\":%u,\"baud\":%lu,\"sample_bytes\":2,\"ready\":%s,"
-    "\"rx_bytes\":%lu,\"good_packets\":%lu,\"bad_packets\":%lu,\"overruns\":%lu,"
+    "\"stamp_reference\":\"scan_start\",\"rx_bytes\":%lu,\"good_packets\":%lu,\"bad_packets\":%lu,\"overruns\":%lu,"
     "\"rx_errors\":%lu,\"scans\":%lu,\"dropped\":%lu,\"datagrams\":%lu,\"tx_fail\":%lu,"
     "\"last_good_ms\":%lu,\"markers\":%lu,\"startup_phase\":%u,\"ack_count\":%lu,\"ota\":true}",
     (unsigned long)boot_id, WiFi.localIP().toString().c_str(), (unsigned long)millis(),

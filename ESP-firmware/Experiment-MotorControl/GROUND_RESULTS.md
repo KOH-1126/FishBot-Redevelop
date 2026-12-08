@@ -29,10 +29,10 @@
 
 ## 数据与复现
 
-- `captures/ground_01_005mps*`：架空参数，地面0.05 m/s、3秒。
-- `captures/ground_02_010mps*`：架空参数，地面0.10 m/s、3秒。
-- `captures/ground_03_pi400_900*`：地面候选参数，0.05→0.10→0.15→0.05 m/s。
-- `captures/ground_04_final_pi400_900*`：正向0.10、停车、反向0.10 m/s验证。
+- `../../data/motor_control/2026-11-15/raw/ground_01_005mps*`：架空参数，地面0.05 m/s、3秒。
+- `../../data/motor_control/2026-11-15/raw/ground_02_010mps*`：架空参数，地面0.10 m/s、3秒。
+- `../../data/motor_control/2026-11-15/raw/ground_03_pi400_900*`：地面候选参数，0.05→0.10→0.15→0.05 m/s。
+- `../../data/motor_control/2026-11-15/raw/ground_04_final_pi400_900*`：正向0.10、停车、反向0.10 m/s验证。
 - `trials/ground_03.json`、`trials/ground_04.json`：会实际运动的复现计划。
 - `trials/ground_profile.json`：仅加载参数、不运动的配置。
 
@@ -56,7 +56,7 @@
 - 本次条件下建议常规目标先不超过0.35 m/s（平均输出约90%）；0.40 m/s平均需95%，0.45 m/s主要用于边界验证。尚未验证高速反向、直接正反向切换和外力扰动。
 - 用户确认0.20～0.35 m/s车身平稳，无明显跑偏、抖动或打滑；0.40/0.45 m/s已完成编码器闭环测试。
 - 高速6段共2243帧；0.20～0.40记录连续，0.45段丢2帧、无控制器故障。0.45停车阶段STOP与STATUS已确认禁用零输出，最后冗余STOP回执一次超时；之后重新通过UDP确认STOP及禁用、零目标、零输出状态。
-- 汇总曲线：`captures/ground_high_speed_summary.png`；逐段CSV/JSON及指标见 `captures/ground_05*` 至 `ground_10*`，复现计划在 `trials/ground_05.json` 至 `ground_10.json`。
+- 汇总曲线：`../../data/motor_control/2026-11-15/figures/ground_high_speed_summary.png`；逐段CSV/JSON及指标见 `../../data/motor_control/2026-11-15/raw/ground_05*` 至 `ground_10*`，复现计划在 `trials/ground_05.json` 至 `ground_10.json`。
 
 ### 当前配置
 

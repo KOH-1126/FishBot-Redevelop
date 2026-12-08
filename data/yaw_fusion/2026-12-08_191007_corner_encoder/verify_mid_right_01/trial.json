@@ -1,0 +1,8 @@
+{
+  "phase": "verify",
+  "odom_mode": "encoder",
+  "status": "incomplete",
+  "rate_rad_s": -0.8,
+  "duration_s": 1.3744467859455345,
+  "nominal_angle_deg": 63.0
+}

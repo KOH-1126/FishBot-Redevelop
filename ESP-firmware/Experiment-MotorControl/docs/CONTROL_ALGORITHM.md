@@ -101,5 +101,5 @@ Kp单位为占空比百分点/(m/s)，Ki为百分点/m，Kd为百分点/(m/s²)�
 - `lib/PidController/`、`lib/SpeedRamp/`：数学实现及原生C++测试。
 - `include/RobotConfig.hpp`：物理换算与默认参数。
 - `src/main.cpp`：USB串口、可选调试Wi-Fi及遥测适配器。
-- [归档数据](../data/2026-11-15/README.md)、[启动对比](../data/2026-11-15/figures/startup_ramp_comparison.png)、[速度阶跃汇总](../data/2026-11-15/figures/ground_high_speed_summary.png)。
+- [归档数据](../../../data/motor_control/2026-11-15/README.md)、[启动对比](../../../data/motor_control/2026-11-15/figures/startup_ramp_comparison.png)、[速度阶跃汇总](../../../data/motor_control/2026-11-15/figures/ground_high_speed_summary.png)。
 - API使用与调试Wi-Fi恢复方式见[CONTROL_API.md](CONTROL_API.md)。

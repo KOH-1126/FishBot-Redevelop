@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """USB release preflight. Only enables at ZERO target; never requests powered motion."""
 import argparse
+from datetime import datetime
 import json
-from pathlib import Path
 import time
 from types import SimpleNamespace
-from pid_client import SerialClient, Capture
+from pid_client import CAPTURE_DIR, SerialClient, Capture
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--serial', default='/dev/ttyUSB0')
     args = parser.parse_args()
-    base = Path(__file__).resolve().parents[1] / 'captures' / 'release_wifi_off_preflight'
+    base = CAPTURE_DIR / datetime.now().strftime('release_wifi_off_preflight_%Y-%m-%d_%H%M%S_%f')
     capture = Capture(SimpleNamespace(serial=args.serial, forward_host='127.0.0.1', forward_port=0,
                                      csv=str(base.with_suffix('.csv'))))
     client = None

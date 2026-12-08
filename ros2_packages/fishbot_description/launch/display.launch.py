@@ -15,10 +15,14 @@ def generate_launch_description():
     description = (share / 'urdf' / 'fishbot.urdf').read_text()
     gui = LaunchConfiguration('gui')
     return LaunchDescription([
-        DeclareLaunchArgument('gui', default_value='false',
-                              description='Show wheel joint sliders instead of the background joint publisher'),
+        DeclareLaunchArgument(
+            'gui', default_value='false',
+            description='Show wheel joint sliders instead of the background joint publisher',
+        ),
         DeclareLaunchArgument('rviz', default_value='true',
                               description='Start RViz'),
+        DeclareLaunchArgument('rviz_config', default_value=str(share / 'rviz' / 'overall.rviz'),
+                              description='RViz display configuration file'),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': description}], output='screen'),
         Node(package='joint_state_publisher_gui',
@@ -26,6 +30,6 @@ def generate_launch_description():
         Node(package='joint_state_publisher', executable='joint_state_publisher',
              condition=UnlessCondition(gui)),
         Node(package='rviz2', executable='rviz2',
-             arguments=['-d', str(share / 'rviz' / 'overall.rviz')],
+             arguments=['-d', LaunchConfiguration('rviz_config')],
              condition=IfCondition(LaunchConfiguration('rviz'))),
     ])

@@ -80,7 +80,7 @@ class Parser {
 
 template<unsigned Bins> struct Scan {
   uint16_t ranges[Bins]{};
-  uint64_t start_us = 0, ray0_us = 0;
+  uint64_t start_us = 0;
   uint32_t period_us = 0;
   uint16_t points = 0;
 };
@@ -104,14 +104,12 @@ template<unsigned Bins> class Assembler {
         if (!dirty_ && closing_gap <= 12 && turn >= 348 && turn <= 372 &&
             dt >= 50000 && dt <= 500000 && scan.points >= 100) {
           scan.period_us = uint32_t(dt);
-          if (!scan.ray0_us) scan.ray0_us = scan.start_us;
           cb(scan);
-          previous_period_ = scan.period_us;
         } else ++dropped;
       }
       scan = Scan<Bins>{};
       scan.start_us = last_ray;
-      active_ = true; dirty_ = false; travel_ = 0; last_angle_ = p.first(); ray0_error_ = 360;
+      active_ = true; dirty_ = false; travel_ = 0; last_angle_ = p.first();
     }
     if (!active_) return;
     float gap = wrap(p.first() - last_angle_);
@@ -125,12 +123,6 @@ template<unsigned Bins> class Assembler {
       float angle = wrap(-(p.first()+phase-correction(mm))+yaw);
       // Nearest angular bin; keep the closest return if samples collide.
       unsigned bin = unsigned(angle*Bins/360 + 0.5f) % Bins;
-      float ray_error = angle < 180 ? angle : 360-angle;
-      if (ray_error < ray0_error_) {
-        uint64_t back = uint64_t((p.span()-phase)*previous_period_/360.0f);
-        scan.ray0_us = last_ray > back ? last_ray-back : last_ray;
-        ray0_error_ = ray_error;
-      }
       if (mm < min_mm || mm > max_mm) continue;
       uint16_t d = uint16_t(mm+0.5f);
       if (!scan.ranges[bin] || d < scan.ranges[bin]) {
@@ -140,8 +132,7 @@ template<unsigned Bins> class Assembler {
   }
  private:
   bool active_ = false, dirty_ = false;
-  float last_angle_ = 0, travel_ = 0, ray0_error_ = 360;
-  uint32_t previous_period_ = 142857;
+  float last_angle_ = 0, travel_ = 0;
 };
 
 constexpr unsigned kHeader = 64, kMaxDatagram = 1200;
@@ -164,7 +155,8 @@ template<unsigned Bins> size_t encode(uint8_t* out, const Scan<Bins>& s, uint32_
   std::memset(out, 0, kHeader);
   std::memcpy(out, "MLSC", 4); out[4] = 1; out[5] = sparse ? 2 : 0;
   put16(out+6, kHeader); put32(out+8, boot); put32(out+12, id);
-  put64(out+16, s.ray0_us); put32(out+24, s.period_us);
+  // A fixed revolution marker keeps the reference independent of range returns.
+  put64(out+16, s.start_us); put32(out+24, s.period_us);
   put16(out+28, Bins); put16(out+30, offset); put16(out+32, count); put16(out+34, s.points);
   put32(out+36, good); put32(out+40, bad); put32(out+44, overruns);
   put64(out+48, send_us); put16(out+56, min_mm); put16(out+58, max_mm);

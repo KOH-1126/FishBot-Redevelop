@@ -33,7 +33,46 @@ unsigned writeFixture(const std::string& name, const Scan<720>& scan, bool spars
   return parts;
 }
 
+void testScanTimestampUsesStartMarker() {
+  Assembler<720> assembler;
+  constexpr uint64_t first_marker_us = 1000000;
+  constexpr uint64_t period_us = 100000;
+  constexpr uint32_t baud = 115200;
+  unsigned scans = 0;
+  auto emit = [&](const Scan<720>& scan) {
+    uint8_t encoded[kMaxDatagram];
+    const uint64_t marker_us = first_marker_us + scans * period_us;
+    assert(scan.period_us == period_us);
+    assert(encode(encoded, scan, 7, scans, marker_us + period_us, 0, 100, 6000,
+                  0, 0, 0, true) > 0);
+    const uint8_t* timestamp = encoded + 16;
+    uint64_t stamp_us = 0;
+    for (unsigned i = 0; i < 8; ++i) stamp_us |= uint64_t(timestamp[i]) << (8 * i);
+    assert(stamp_us == marker_us);
+    ++scans;
+  };
+  auto accept = [&](const std::vector<uint8_t>& bytes, uint64_t time_us) {
+    const uint64_t wire_us = uint64_t(bytes.size()) * 10000000 / baud;
+    assembler.accept(Packet{bytes.data()}, time_us + wire_us, baud, 100, 6000, 0, emit);
+  };
+
+  // A missing return at raw zero changes which end of the scan is closest to zero
+  // after distance correction. The timestamp must still refer to the same marker.
+  for (unsigned i = 0; i < 3; ++i) {
+    const uint64_t marker_us = first_marker_us + i * period_us;
+    accept(frame(true, 1, 0, 0, i == 1 ? 1000 : 0), marker_us);
+    for (unsigned angle = 1; angle < 351; angle += 10) {
+      accept(frame(false, 10, angle, angle + 9), marker_us + (angle + 9) * period_us / 360);
+    }
+    accept(frame(false, 9, 351, 359), marker_us + 359 * period_us / 360);
+    accept(frame(false, 1, 360, 360, 0), marker_us + period_us - 100);
+  }
+  accept(frame(true, 1, 0, 0), first_marker_us + 3 * period_us);
+  assert(scans == 3);
+}
+
 int main(int argc, char** argv) {
+  testScanTimestampUsesStartMarker();
   assert((crc32((const uint8_t*)"123456789",9)^0xffffffffU)==0xcbf43926);
   assert(std::fabs(correction(1000)-10.9442)<0.001);
   {
@@ -115,7 +154,7 @@ int main(int argc, char** argv) {
   assert(scans==1 && assembler.dropped==3);
   if (argc>1) {
     Scan<720> dense;
-    dense.ray0_us=1000000; dense.period_us=144000; dense.points=720;
+    dense.start_us=1000000; dense.period_us=144000; dense.points=720;
     for (auto& range:dense.ranges) range=1000;
     assert(writeFixture(std::string(argv[1])+".dense-sparse",dense,true)==2);
   }

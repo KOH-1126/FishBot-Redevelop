@@ -11,6 +11,8 @@ import struct
 import threading
 import time
 
+CAPTURE_DIR = Path(__file__).resolve().parents[3] / 'data/local/motor_control/captures'
+
 CHANNELS = (
     'target_left_mps', 'target_right_mps', 'speed_left_mps', 'speed_right_mps',
     'duty_left_pct', 'duty_right_pct', 'raw_left_mps', 'raw_right_mps',
@@ -136,7 +138,7 @@ class Capture:
             self.sock.settimeout(0.2)
         self.relay = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.forward = (args.forward_host, args.forward_port) if args.forward_port else None
-        self.path = Path(args.csv or ('captures/' + datetime.now().strftime('%Y%m%d_%H%M%S') + '.csv'))
+        self.path = Path(args.csv) if args.csv else CAPTURE_DIR / datetime.now().strftime('%Y-%m-%d_%H%M%S_%f.csv')
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.file = self.path.open('w', newline='')
         self.writer = csv.writer(self.file)

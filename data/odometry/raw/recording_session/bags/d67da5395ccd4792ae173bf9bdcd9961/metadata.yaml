@@ -1,0 +1,26 @@
+rosbag2_bagfile_information:
+  version: 5
+  storage_identifier: sqlite3
+  duration:
+    nanoseconds: 14524552234
+  starting_time:
+    nanoseconds_since_epoch: 1796470949873443471
+  message_count: 292
+  topics_with_message_count:
+    - topic_metadata:
+        name: /wheel_ticks
+        type: std_msgs/msg/Int64MultiArray
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 292
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths:
+    - d67da5395ccd4792ae173bf9bdcd9961_0.db3
+  files:
+    - path: d67da5395ccd4792ae173bf9bdcd9961_0.db3
+      starting_time:
+        nanoseconds_since_epoch: 1796470949873443471
+      duration:
+        nanoseconds: 14524552234
+      message_count: 292

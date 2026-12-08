@@ -11,6 +11,7 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
 
+from .clearing import gap_clearing_ranges
 from .protocol import ClockSync, Reassembler, decode
 
 
@@ -45,8 +46,10 @@ class LidarNode(Node):
         except Exception:
             self.sock.close()
             raise
-        self.pub = self.create_publisher(LaserScan, self.get_parameter('scan_topic').value,
-                                         qos_profile_sensor_data)
+        scan_topic = self.get_parameter('scan_topic').value
+        self.pub = self.create_publisher(LaserScan, scan_topic, qos_profile_sensor_data)
+        self.clearing_pub = self.create_publisher(
+            LaserScan, f'{scan_topic}/gap_clearing', qos_profile_sensor_data)
         self.status_pub = self.create_publisher(String, self.get_parameter('status_topic').value, 5)
         self.create_timer(0.005, self.receive)
         self.create_timer(1.0, self.tick)
@@ -170,6 +173,10 @@ class LidarNode(Node):
         msg.ranges = scan.ranges[:1] + scan.ranges[:0:-1]
         msg.intensities = []
         self.pub.publish(msg)
+        if self.clearing_pub.get_subscription_count():
+            msg.ranges = gap_clearing_ranges(msg.ranges, msg.angle_increment,
+                                             msg.range_min, msg.range_max)
+            self.clearing_pub.publish(msg)
         self.last_stamp = stamp
         self.last_scan = time.monotonic()
         self.stats['published'] += 1

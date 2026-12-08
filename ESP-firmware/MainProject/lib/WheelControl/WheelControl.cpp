@@ -13,6 +13,7 @@
 namespace WheelControl {
 namespace {
 Esp32McpwmMotor motor;
+const Kinematics::DifferentialDrive driveModel(Config::wheelRadiusM, Config::wheelSeparationM);
 pcnt_unit_handle_t encoders[2] = {};
 portMUX_TYPE stateMux = portMUX_INITIALIZER_UNLOCKED;
 struct Command {
@@ -22,6 +23,8 @@ struct Command {
     Fault fault = Fault::None;
 } command;
 Status status;
+Odom::Heading imuHeading;
+Odom::GyroHistory gyroHistory;
 bool started = false;
 
 void clearCommand(Fault fault = Fault::None) {
@@ -60,8 +63,10 @@ void initEncoder(int wheel) {
 void controlTask(void*) {
     PidController pid[2];
     SpeedRamp ramp[2];
-    Odom::DifferentialOdometry odom(Config::wheelRadiusM, Config::wheelSeparationM);
+    Odom::DifferentialOdometry odom;
     Status frame;
+    Kinematics::BodyVelocity pending;
+    uint64_t pendingStart = 0, pendingEnd = 0;
     bool wasClosedLoop = false;
     uint32_t previousTicks[2] = {};
     float filtered[2] = {};
@@ -81,6 +86,13 @@ void controlTask(void*) {
     }
     for (;;) {
         vTaskDelayUntil(&wake, pdMS_TO_TICKS(Config::controlPeriodMs));
+        Odom::Heading heading;
+        if (Config::odomHeadingMode == Config::HeadingMode::Imu) {
+            // Snapshot the gyro before taking the encoder sample timestamp.
+            portENTER_CRITICAL(&stateMux);
+            heading = imuHeading;
+            portEXIT_CRITICAL(&stateMux);
+        }
         const int64_t now = esp_timer_get_time();
         const float dt = (now - previousTime) * 1e-6f;
         previousTime = now;
@@ -93,11 +105,28 @@ void controlTask(void*) {
             currentTicks[i] = static_cast<uint32_t>(ticks);
         }
         frame.odomUpdated = false;
+        if (Config::odomHeadingMode == Config::HeadingMode::Fused && pendingEnd != 0) {
+            // One control period of look-ahead brackets the previous wheel interval
+            // with actual gyro samples without waiting inside the motor task.
+            double gyroRate;
+            portENTER_CRITICAL(&stateMux);
+            const bool matched = gyroHistory.averageRate(pendingStart, pendingEnd, gyroRate);
+            portEXIT_CRITICAL(&stateMux);
+            if (matched) {
+                pending.angular = Odom::fuseYawRate(pending.angular, gyroRate,
+                    Config::yawAlphaMin, Config::yawAlphaMax, Config::yawOmega0RadS);
+            }
+            frame.odomUpdated = odom.update(pending, (pendingEnd - pendingStart) * 1e-6);
+            if (frame.odomUpdated) {
+                frame.odometry = odom.state();
+                frame.odomTimestampUs = pendingEnd;
+            }
+            pendingEnd = 0;
+        }
         // Commit counts as a PAIR only after both reads succeed. A failed read
         // must not install a fake zero baseline or generate a pose jump later.
         const double encoderDt = (now - previousEncoderTime) * 1e-6;
         if (encoderOk && encoderDt > 0) {
-            Kinematics::WheelVelocities measured;
             double speed[2] = {};
             for (int i = 0; i < 2; ++i) {
                 // Unsigned subtraction handles 32-bit cumulative counter wraparound.
@@ -108,16 +137,32 @@ void controlTask(void*) {
                 const float alpha = encoderDt / (Config::velocityFilterTau + encoderDt);
                 filtered[i] = filterReady ? filtered[i] + alpha * (raw[i] - filtered[i]) : raw[i];
             }
+            const auto encoderStart = previousEncoderTime;
             previousEncoderTime = now;
             filterReady = true;
-            measured.left = speed[0];
-            measured.right = speed[1];
             // Runs even when disabled: coasting and hand-pushed motion count.
             // A timing fault stops the motors but does not erase measured travel.
-            frame.odomUpdated = odom.update(measured, encoderDt);
-            if (frame.odomUpdated) {
-                frame.odometry = odom.state();
-                frame.odomTimestampUs = static_cast<uint64_t>(now);
+            Kinematics::WheelVelocities wheels;
+            wheels.left = speed[0];
+            wheels.right = speed[1];
+            Kinematics::BodyVelocity measured;
+            if (driveModel.forward(wheels, measured)) {
+                if (Config::odomHeadingMode == Config::HeadingMode::Fused) {
+                    pending = measured;
+                    pendingStart = static_cast<uint64_t>(encoderStart);
+                    pendingEnd = static_cast<uint64_t>(now);
+                } else {
+                    if (Config::odomHeadingMode == Config::HeadingMode::Imu) {
+                        frame.odomUpdated = heading.freshAt(static_cast<uint64_t>(now)) &&
+                            odom.update(measured.linear, heading, encoderDt);
+                    } else {
+                        frame.odomUpdated = odom.update(measured, encoderDt);
+                    }
+                    if (frame.odomUpdated) {
+                        frame.odometry = odom.state();
+                        frame.odomTimestampUs = static_cast<uint64_t>(now);
+                    }
+                }
             }
         }
         Command local;
@@ -181,12 +226,11 @@ void begin() {
 }
 
 bool setBodyVelocity(double v, double w) {
-    const Kinematics::DifferentialDrive model(Config::wheelRadiusM, Config::wheelSeparationM);
     Kinematics::BodyVelocity body;
     body.linear = v;
     body.angular = w;
     Kinematics::WheelVelocities wheels;
-    const bool valid = model.inverse(body, wheels) &&
+    const bool valid = driveModel.inverse(body, wheels) &&
         std::fabs(wheels.left) <= Config::maxTargetSpeed &&
         std::fabs(wheels.right) <= Config::maxTargetSpeed;
     portENTER_CRITICAL(&stateMux);
@@ -204,6 +248,19 @@ bool setBodyVelocity(double v, double w) {
 void stop() {
     portENTER_CRITICAL(&stateMux);
     clearCommand();
+    portEXIT_CRITICAL(&stateMux);
+}
+void updateGyro(double angularZ, uint64_t timestampUs) {
+    if (Config::odomHeadingMode == Config::HeadingMode::Fused) {
+        portENTER_CRITICAL(&stateMux);
+        gyroHistory.update(angularZ, timestampUs);
+        portEXIT_CRITICAL(&stateMux);
+        return;
+    }
+    static Odom::GyroHeading gyro;
+    if (!gyro.update(angularZ, timestampUs)) return;
+    portENTER_CRITICAL(&stateMux);
+    imuHeading = gyro.state();
     portEXIT_CRITICAL(&stateMux);
 }
 Status getStatus() {

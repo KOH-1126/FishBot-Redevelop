@@ -1,10 +1,9 @@
 # ESP32 ↔ Ubuntu micro-ROS Wi-Fi 实验
 
-ESP32 Client 通过 **2.4 GHz Wi-Fi / UDP** 连接 Ubuntu 上的 Humble Agent。
-USB 仅用于烧录、可选串口日志或供电；正常 ROS 通信通过 Wi-Fi。
-本目录独立验证通信，暂不接入里程计或电机控制。固件不初始化电机、编码器。
+ESP32 Client 使用 **2.4 GHz Wi-Fi / UDP** 连接 Ubuntu 上的 Humble Agent。USB 用于烧录、可选串口日志或供电。
+该实验验证心跳、回显和断线重连。正式底盘控制与里程计见 [MainProject](../MainProject/README.md)。
 
-## 配置
+## 构建与烧录
 
 | 项目 | 当前配置 |
 | --- | --- |
@@ -12,14 +11,11 @@ USB 仅用于烧录、可选串口日志或供电；正常 ROS 通信通过 Wi-F
 | ESP32 | ESP32 Dev Module，PlatformIO `fishbot` |
 | 平台 | Espressif32 6.12.0 / Arduino 2.0.17 |
 | 传输 | Wi-Fi UDP4，Agent 默认监听 UDP 8888 |
-| Ubuntu Agent IP | `10.58.106.75`（本次热点分配的局域网地址） |
 | Domain ID | 0，两端保持一致 |
 | ESP32 节点 | `/microros/esp32_client` |
 | Agent 安装位置 | 本目录 `.agent_ws/`，无需 Docker |
 
-Wi-Fi 与 Agent 地址在本机 `include/WifiSecrets.hpp` 配置，已加入 Git 忽略。
-本机已从电机实验复制同一热点的凭据，原电机工程没有修改。
-新机器从示例创建配置：
+在本实验目录操作。通过 [Wi-Fi 模板](include/WifiSecrets.example.hpp)创建本机配置。
 
 ```bash
 cp include/WifiSecrets.example.hpp include/WifiSecrets.hpp
@@ -28,24 +24,40 @@ cp include/WifiSecrets.example.hpp include/WifiSecrets.hpp
 填写 `WIFI_STA_SSID`、`WIFI_STA_PASSWORD`、`MICRO_ROS_AGENT_IP` 和 `MICRO_ROS_AGENT_PORT`。
 Agent IP 是 Ubuntu 的 Wi-Fi IPv4 地址；`ip -4 addr` 可查看。电脑和 ESP32 连接同一个
 2.4 GHz 热点，并允许设备互访。Ubuntu 的 DHCP 地址变化后，需要修改 Agent IP 并重新烧录；
-可在路由器设置 DHCP 地址保留以固定电脑地址。密码只保存在本机配置中，不要提交。
+可通过 DHCP 地址保留固定电脑地址。本机配置由 Git 忽略。
 
-## 启动 Agent 与测试
-
-终端 1：
+首次运行时构建本实验的 Agent。脚本将固定的 Humble 源码构建到本目录的 `.agent_ws/`。依赖包括 Git、CMake、编译器、colcon、Humble 开发环境和 spdlog 开发库。
 
 ```bash
-cd /home/jiaqingyang/ros2_ws/MyProject/ESP-firmware/Experiment-microros
+./scripts/build_agent.sh
+~/.platformio/penv/bin/pio run -e fishbot
+~/.platformio/penv/bin/pio run -e fishbot -t upload
+```
+
+烧录前关闭串口监视器。UDP Agent 不占用串口，可以保持运行。
+传输方式、micro-ROS 内存或消息配置变化后，先执行
+`~/.platformio/penv/bin/pio run -e fishbot -t clean_microros`，再重新编译。
+仅修改本地 SSID、密码、IP 或端口时重新编译和烧录即可。
+
+本实验固定 Espressif32 6.12.0：平台 8.0.0 的参数格式与该版本 micro-ROS 构建脚本不兼容。
+`.vscode/settings.json` 关闭自动索引重建，避免首次构建与 IDE 同时拉取 micro-ROS 依赖；
+构建完成后可以手动运行 “PlatformIO: Rebuild IntelliSense Index”。
+本实验默认使用 ROS Domain ID 0，修改时需同步调整板端、Agent 脚本的校验及主机环境。
+
+## 启动与检查
+
+在第一个终端启动 Agent。
+
+```bash
 ./scripts/run_agent.sh
 ```
 
 此脚本启动 `micro_ros_agent udp4 --port 8888`，无需 ESP32 串口连接。
 按 Ctrl+C 停止。更换端口例如 `./scripts/run_agent.sh 9999`，必须同步修改板端端口并重新烧录。
 
-终端 2：
+另开一个终端检查 ROS 话题。
 
 ```bash
-cd /home/jiaqingyang/ros2_ws/MyProject/ESP-firmware/Experiment-microros
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=0
 python3 scripts/smoke_test.py
@@ -79,31 +91,6 @@ Agent 重连保留心跳计数；ESP32 复位则从 0 开始。
 仅拔掉唯一供电线会让 ESP32 关机，必须先保证供电。
 Wi-Fi 版可同时使用串口日志与 ROS 通信，日志波特率为 115200。
 
-## 编译 / 烧录
-
-清理后需先执行 `./scripts/build_agent.sh` 重建 Ubuntu Agent。
-该脚本固定 Humble 源码提交，在 `.agent_ws/` 内编译，不写入 `/opt/ros`。
-当前机器已具备 Git、CMake、编译器、colcon、Humble 开发依赖和 spdlog 开发库。
-
-Client：
-
-```bash
-cd /home/jiaqingyang/ros2_ws/MyProject/ESP-firmware/Experiment-microros
-~/.platformio/penv/bin/pio run -e fishbot
-~/.platformio/penv/bin/pio run -e fishbot -t upload
-```
-
-烧录前关闭串口监视器。UDP Agent 不占用串口，可以保持运行。
-传输方式、micro-ROS 内存或消息配置变化后，先执行
-`~/.platformio/penv/bin/pio run -e fishbot -t clean_microros`，再重新编译。
-仅修改本地 SSID、密码、IP 或端口时重新编译和烧录即可。
-
-本实验固定 Espressif32 6.12.0：平台 8.0.0 的参数格式与该版本 micro-ROS 构建脚本不兼容。
-后续合并里程计 / 电机工程时要统一平台版本。
-`.vscode/settings.json` 关闭自动索引重建，避免首次构建与 IDE 同时拉取 micro-ROS 依赖；
-构建完成后可以手动运行 “PlatformIO: Rebuild IntelliSense Index”。
-修改 Domain ID 时要同步修改 `platformio.ini`、`run_agent.sh` 的校验和 Ubuntu 的 `ROS_DOMAIN_ID`。
-
 ## 排障
 
 - 串口日志能看到 ESP32 IP、Agent 地址、连接和断线状态，不输出密码。
@@ -114,28 +101,9 @@ cd /home/jiaqingyang/ros2_ws/MyProject/ESP-firmware/Experiment-microros
 - ROS 图显示旧节点时，检查 domain，再用 `ros2 daemon stop` / `ros2 daemon start` 刷新。
 - Agent 重启测试：Ctrl+C 停止，等待 5 秒，再启动并运行 smoke test，无需复位 ESP32。
 
-## 后续合并
+## 验证与历史备份
 
-保留当前独立实验，下一阶段再接入 `geometry_msgs/msg/Twist`、`nav_msgs/msg/Odometry`、
-时间同步和 TF。加入速度命令超时停车，并在 Wi-Fi / Agent 断线时将目标速度归零。
-当前 command 仅回显数据，不驱动电机。
-
-## 验证、备份与来源
-
-当前验证见 [VALIDATION.md](VALIDATION.md)，之前串口基线见 [VALIDATION-serial.md](VALIDATION-serial.md)。
-`.pio/`、`.agent_ws/`、`artifacts/` 和 `include/WifiSecrets.hpp` 均不提交。
-`artifacts/` 用于保存编译、烧录、Agent 和 smoke test 的临时记录。
-2026-11-20 清理时，原记录与 Flash 备份已移到工程外的
-`../../../MyProject-cleanup-backup-2026-11-20/ESP-firmware/Experiment-microros/artifacts/`。
-备份 `esp32-before-microros.bin` 包含原分区与 NVS 内容，保持本机保存。
-需要恢复原程序时，先关闭串口监视器，核实仍是同一块 4 MB ESP32，然后执行：
-
-```bash
-BACKUP_ROOT=../../../MyProject-cleanup-backup-2026-11-20/ESP-firmware/Experiment-microros
-(cd "$BACKUP_ROOT" && sha256sum -c artifacts/esp32-before-microros.sha256)
-~/.platformio/packages/tool-esptool/esptool --chip esp32 --port /dev/ttyUSB0 \
-  --baud 460800 write-flash 0 "$BACKUP_ROOT/artifacts/esp32-before-microros.bin"
-```
+[Wi-Fi 实验验收](VALIDATION.md)和[串口基线](VALIDATION-serial.md)保留了当时的测试记录。原实验记录曾放在工程外的 `MyProject-cleanup-backup-2026-11-20`。其中 `esp32-before-microros.bin` 是含分区和 NVS 的整片 Flash 备份，需按原板和随附校验记录核验。现有固件归档目录见[本机运行记录](../../data/README.md#本机运行记录)。
 
 - [官方 PlatformIO Wi-Fi 传输与 UDP Agent 配置](https://github.com/micro-ROS/micro_ros_platformio)
 - [官方 Humble Agent 源码](https://github.com/micro-ROS/micro-ROS-Agent/tree/humble)

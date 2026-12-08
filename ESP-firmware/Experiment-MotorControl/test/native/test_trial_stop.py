@@ -53,7 +53,8 @@ class TrialStopTest(unittest.TestCase):
                     stages=[dict(label='simulated_motion', commands=['ENABLE'], seconds=1.5)])))
                 result = subprocess.run([sys.executable, str(root/'tools/run_trial.py'), str(plan),
                     '--host', '127.0.0.1', '--port', str(board.getsockname()[1]),
-                    '--listen-port', str(listen_port)], capture_output=True, text=True, timeout=5)
+                    '--listen-port', str(listen_port), '--output-dir', folder],
+                    capture_output=True, text=True, timeout=5)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('Telemetry missing/stale', result.stderr)
             armed_at = next(t for text, t in commands if text == 'ENABLE')
@@ -63,8 +64,6 @@ class TrialStopTest(unittest.TestCase):
             stop.set()
             thread.join()
             board.close()
-            for file in (root/'captures').glob(name+'*'):
-                file.unlink()
 
 if __name__ == '__main__':
     unittest.main()

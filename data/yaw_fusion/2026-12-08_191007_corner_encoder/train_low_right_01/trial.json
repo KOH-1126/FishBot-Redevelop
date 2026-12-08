@@ -1,0 +1,8 @@
+{
+  "phase": "train",
+  "odom_mode": "encoder",
+  "status": "complete",
+  "rate_rad_s": -0.5,
+  "duration_s": 1.8151424220741028,
+  "nominal_angle_deg": 52.0
+}

@@ -1,7 +1,6 @@
 # fishbot_odometry
 
-上位机里程计 TF 功能包。订阅 ESP32 已发布的 `/odom`（`nav_msgs/msg/Odometry`），
-逐帧将位姿广播到动态 `/tf`，不重复积分、不另发 `/odom`。
+订阅[主控固件](../../ESP-firmware/MainProject/README.md)发布的 `/odom`（`nav_msgs/msg/Odometry`），用消息中的位姿和采样时间广播动态 TF。
 
 ```text
 odom                      本包发布动态 TF
@@ -13,11 +12,9 @@ odom                      本包发布动态 TF
         └── imu_link
 ```
 
-## 初始原点与时间
+## 原点与时间戳
 
-可以令 `odom` 与初始 `base_footprint` 重合，即平移为零、旋转为单位四元数。
-当前固件从上电零位开始积分，初始朝向为 odom 的 +X；运动后 odom 保留原点，
-`base_footprint` 随车移动。本包忠实转发消息中已声明的 `base_footprint` 位姿。
+主控上电时以当前车体位置为 `odom` 原点、初始朝向为 `odom` 的 +X。运动后 `odom` 原点保持在原处，`base_footprint` 随车移动。
 现有固件实际按轮轴中点积分，而 URDF 的 `base_footprint` 在轮轴前方 15 mm，
 当前沿用这一近似；严格匹配时应在里程计源端统一修正位姿与速度的参考点，
 不能只给 TF 加偏置而让 `/odom` 保持原值。本包没有修改固件的积分逻辑。
@@ -48,7 +45,7 @@ Agent 与主控需正常运行才能收到 `/odom`。也可直接启动节点：
 ros2 run fishbot_odometry odom_tf
 ```
 
-另一个终端启动模型展示，可沿用现有入口：
+为查看模型和扫描，可在另一终端启动 [fishbot_description](../fishbot_description/README.md)。
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -56,8 +53,7 @@ source install/setup.bash
 ros2 launch fishbot_description display.launch.py
 ```
 
-在 RViz 将 Fixed Frame 改为 `odom`，即可观察小车运动与轨迹。
-该展示入口含演示轮关节状态；本包不处理真实轮角。
+在 RViz 使用默认的 `odom` Fixed Frame 观察小车轨迹。整车联调可通过 [上位机启动脚本](../../scripts/start_host.sh)一并启动 Agent、里程计 TF 和模型。
 
 检查动态 TF：
 

@@ -51,7 +51,7 @@ int main() {
     assert(!message.update(sample, 2030000)); // Encoder failure.
     sample.odomUpdated = true;
     assert(!message.update(sample, 2010000)); // Future sample.
-    assert(!message.update(sample, 2070000)); // Stale sample (>2 control periods).
+    assert(!message.update(sample, 2081000)); // Stale after even the fused look-ahead allowance.
     sample.odometry.pose.yaw = std::numeric_limits<double>::quiet_NaN();
     assert(!message.update(sample, 2030000));
     sample.odometry.pose.yaw = 0;
@@ -59,6 +59,10 @@ int main() {
     assert(message.update(sample, 2030000));
     near(message.value.pose.pose.orientation.z, 0);
     near(message.value.pose.pose.orientation.w, 1);
+    if (Config::odomHeadingMode == Config::HeadingMode::Fused) {
+        // Rate describes the change between the two transmitted pose stamps.
+        near(message.value.twist.twist.angular.z, -3.14159265358979323846 / 0.04);
+    }
 
     const int64_t previous = stamp(message);
     // Clock correction backwards must not emit decreasing ROS timestamps.

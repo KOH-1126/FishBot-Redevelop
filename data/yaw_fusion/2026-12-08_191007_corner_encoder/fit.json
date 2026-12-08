@@ -1,0 +1,846 @@
+{
+  "source": "encoder",
+  "speed_input": "abs(omega_imu)",
+  "trained_on": "stationary LiDAR endpoint angle RMSE",
+  "adaptive_parameters": {
+    "alpha_min": 0.8069390277326499,
+    "alpha_max": 1.0,
+    "omega0_rad_s": 0.05
+  },
+  "alpha_at_rad_s": {
+    "0": 0.8069390277326499,
+    "0.35": 0.9758673784665812,
+    "0.5": 0.98244900252115,
+    "0.8": 0.9886434722195676,
+    "1.2": 0.992277561109306
+  },
+  "fixed_alpha": 0.9352068644075046,
+  "omega0_weakly_constrained": true,
+  "train_speed_direction_cells": [
+    [
+      0.35,
+      -1
+    ],
+    [
+      0.35,
+      1
+    ],
+    [
+      0.5,
+      -1
+    ],
+    [
+      0.5,
+      1
+    ],
+    [
+      0.8,
+      -1
+    ],
+    [
+      0.8,
+      1
+    ],
+    [
+      1.2,
+      -1
+    ],
+    [
+      1.2,
+      1
+    ]
+  ],
+  "verify_speed_direction_cells": [
+    [
+      0.35,
+      -1
+    ],
+    [
+      0.35,
+      1
+    ],
+    [
+      0.5,
+      -1
+    ],
+    [
+      0.5,
+      1
+    ],
+    [
+      0.8,
+      -1
+    ],
+    [
+      0.8,
+      1
+    ],
+    [
+      1.2,
+      -1
+    ],
+    [
+      1.2,
+      1
+    ]
+  ],
+  "verify_covers_training_directions_and_speeds": true,
+  "scores": {
+    "encoder": {
+      "train": {
+        "angle_rmse_deg": 1.521796231614388,
+        "angle_mae_deg": 1.4624251157926889,
+        "max_abs_angle_error_deg": 2.272660456754122,
+        "stationary_rate_rms_rad_s": 0.0,
+        "angle_errors_deg": {
+          "train_crawl_left_01": 1.5053186212237772,
+          "train_crawl_right_01": -1.6744101177519324,
+          "train_high_left_01": 1.633409611581233,
+          "train_high_right_01": -1.0685075330768037,
+          "train_long_high_left_01": 2.272660456754122,
+          "train_long_high_right_01": -1.9955953145514023,
+          "train_low_left_01": 1.351879798437502,
+          "train_low_right_01": -1.2063726988499475,
+          "train_mid_left_01": -0.8766395121220102,
+          "train_mid_right_01": -1.0394574935781586
+        }
+      },
+      "verify": {
+        "angle_rmse_deg": 1.222775424356037,
+        "angle_mae_deg": 1.0581167882941709,
+        "max_abs_angle_error_deg": 1.7681615217526174,
+        "stationary_rate_rms_rad_s": 0.0,
+        "angle_errors_deg": {
+          "verify_crawl_left_01": 1.7681615217526174,
+          "verify_crawl_right_01": -1.5855226757784897,
+          "verify_high_left_01": -0.46761100955910256,
+          "verify_high_right_01": -1.6490958846999466,
+          "verify_long_high_left_01": 0.07234946967361303,
+          "verify_long_high_right_01": -1.6691277597934653,
+          "verify_low_left_01": -0.3091572059056176,
+          "verify_low_right_01": -0.8012584405132649,
+          "verify_mid_left_01": 1.5123579447802653,
+          "verify_mid_right_02": -0.7465259704853257
+        }
+      }
+    },
+    "imu": {
+      "train": {
+        "angle_rmse_deg": 0.44569467148336545,
+        "angle_mae_deg": 0.3683362075671441,
+        "max_abs_angle_error_deg": 0.788659222508207,
+        "stationary_rate_rms_rad_s": 0.004131319786451775,
+        "angle_errors_deg": {
+          "train_crawl_left_01": -0.13040174382287906,
+          "train_crawl_right_01": 0.7618693717226073,
+          "train_high_left_01": 0.46240468198870927,
+          "train_high_right_01": 0.2938902515174764,
+          "train_long_high_left_01": 0.35599692888503803,
+          "train_long_high_right_01": -0.12542425408871427,
+          "train_low_left_01": 0.788659222508207,
+          "train_low_right_01": 0.20650324114927904,
+          "train_mid_left_01": 0.5300102875450943,
+          "train_mid_right_01": -0.02820209244343622
+        }
+      },
+      "verify": {
+        "angle_rmse_deg": 0.5121063805553839,
+        "angle_mae_deg": 0.4186338585257278,
+        "max_abs_angle_error_deg": 1.002654618581229,
+        "stationary_rate_rms_rad_s": 0.004613689808219431,
+        "angle_errors_deg": {
+          "verify_crawl_left_01": 0.5036263337841761,
+          "verify_crawl_right_01": 0.5635266706084235,
+          "verify_high_left_01": -0.1620765509071387,
+          "verify_high_right_01": 0.5768266787862094,
+          "verify_long_high_left_01": 0.07080046883924639,
+          "verify_long_high_right_01": 0.355479998107423,
+          "verify_low_left_01": 0.24698270109508236,
+          "verify_low_right_01": -0.0010629025516419018,
+          "verify_mid_left_01": 1.002654618581229,
+          "verify_mid_right_02": 0.7033016619967076
+        }
+      }
+    },
+    "firmware_fixed20": {
+      "train": {
+        "angle_rmse_deg": 1.2260632302743575,
+        "angle_mae_deg": 1.1667003383172907,
+        "max_abs_angle_error_deg": 1.8893277511803335,
+        "stationary_rate_rms_rad_s": 0.0008262639572903549,
+        "angle_errors_deg": {
+          "train_crawl_left_01": 1.1781745482144466,
+          "train_crawl_right_01": -1.1871542198570275,
+          "train_high_left_01": 1.3992086256627283,
+          "train_high_right_01": -0.7960279761579465,
+          "train_long_high_left_01": 1.8893277511803335,
+          "train_long_high_right_01": -1.621561102458862,
+          "train_low_left_01": 1.2392356832516507,
+          "train_low_right_01": -0.9237975108501029,
+          "train_mid_left_01": -0.595309552188593,
+          "train_mid_right_01": -0.8372064133512161
+        }
+      },
+      "verify": {
+        "angle_rmse_deg": 0.9745658538784221,
+        "angle_mae_deg": 0.8323754939167263,
+        "max_abs_angle_error_deg": 1.5152544841589222,
+        "stationary_rate_rms_rad_s": 0.0009227379616438862,
+        "angle_errors_deg": {
+          "verify_crawl_left_01": 1.5152544841589222,
+          "verify_crawl_right_01": -1.155712806501102,
+          "verify_high_left_01": -0.4065041178287079,
+          "verify_high_right_01": -1.2039113720027124,
+          "verify_long_high_left_01": 0.07203966950672698,
+          "verify_long_high_right_01": -1.2642062082132952,
+          "verify_low_left_01": -0.19792922450547762,
+          "verify_low_right_01": -0.6412193329209384,
+          "verify_mid_left_01": 1.410417279540458,
+          "verify_mid_right_02": -0.45656044398892154
+        }
+      }
+    },
+    "trained_fixed": {
+      "train": {
+        "angle_rmse_deg": 0.4340875893938206,
+        "angle_mae_deg": 0.3571813702619668,
+        "max_abs_angle_error_deg": 0.825152049652879,
+        "stationary_rate_rms_rad_s": 0.0038636386233522457,
+        "angle_errors_deg": {
+          "train_crawl_left_01": -0.02441829241899828,
+          "train_crawl_right_01": 0.604015184419863,
+          "train_high_left_01": 0.5382777631712793,
+          "train_high_right_01": 0.20561622712934724,
+          "train_long_high_left_01": 0.48018356873143914,
+          "train_long_high_right_01": -0.24659850119041302,
+          "train_low_left_01": 0.825152049652879,
+          "train_low_right_01": 0.11495857879353552,
+          "train_mid_left_01": 0.43886903634411045,
+          "train_mid_right_01": -0.09372450076780328
+        }
+      },
+      "verify": {
+        "angle_rmse_deg": 0.47850917270377813,
+        "angle_mae_deg": 0.3828419380170628,
+        "max_abs_angle_error_deg": 1.0356798953075965,
+        "stationary_rate_rms_rad_s": 0.004314754378893755,
+        "angle_errors_deg": {
+          "verify_crawl_left_01": 0.5855595336796954,
+          "verify_crawl_right_01": 0.42428302491300596,
+          "verify_high_left_01": -0.18187308651475437,
+          "verify_high_right_01": 0.43260217631185527,
+          "verify_long_high_left_01": 0.07090083346035153,
+          "verify_long_high_right_01": 0.22429931312812781,
+          "verify_low_left_01": 0.21094865269238736,
+          "verify_low_right_01": -0.0529100805433066,
+          "verify_mid_left_01": 1.0356798953075965,
+          "verify_mid_right_02": 0.6093627836195471
+        }
+      }
+    },
+    "adaptive": {
+      "train": {
+        "angle_rmse_deg": 0.4149614159471417,
+        "angle_mae_deg": 0.345214309821826,
+        "max_abs_angle_error_deg": 0.8123012331769014,
+        "stationary_rate_rms_rad_s": 0.0034209230247474495,
+        "angle_errors_deg": {
+          "train_crawl_left_01": 0.04882608787407438,
+          "train_crawl_right_01": 0.42204304583829594,
+          "train_high_left_01": 0.5910431509091777,
+          "train_high_right_01": 0.2078866104867301,
+          "train_long_high_left_01": 0.39409652161267394,
+          "train_long_high_right_01": -0.16634027789723335,
+          "train_low_left_01": 0.8123012331769014,
+          "train_low_right_01": 0.05574021583160063,
+          "train_mid_left_01": 0.4738820323937263,
+          "train_mid_right_01": -0.2799839221978459
+        }
+      },
+      "verify": {
+        "angle_rmse_deg": 0.48077893316004733,
+        "angle_mae_deg": 0.3691884490335734,
+        "max_abs_angle_error_deg": 1.0552767647074301,
+        "stationary_rate_rms_rad_s": 0.0038268762075729943,
+        "angle_errors_deg": {
+          "verify_crawl_left_01": 0.6791689885291947,
+          "verify_crawl_right_01": 0.44609484930136445,
+          "verify_high_left_01": -0.1130789117163183,
+          "verify_high_right_01": 0.3110409587606834,
+          "verify_long_high_left_01": 0.08019675336658225,
+          "verify_long_high_right_01": 0.12031616149361334,
+          "verify_low_left_01": 0.17970530915480273,
+          "verify_low_right_01": -0.1035626680685176,
+          "verify_mid_left_01": 1.0552767647074301,
+          "verify_mid_right_02": 0.6034431252372271
+        }
+      }
+    }
+  },
+  "trials": {
+    "train_crawl_left_01": {
+      "phase": "train",
+      "command_rad_s": 0.35,
+      "reference_yaw_deg": 26.73477394602567,
+      "imu_abs_rate_p95_rad_s": 0.34219058678170305,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.052507728190957566,
+          "persistent_wall_cells": [
+            30,
+            29
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.069866860046031,
+          "persistent_wall_cells": [
+            29,
+            30
+          ]
+        },
+        "translation_m": 0.004225366467278975,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_crawl_right_01": {
+      "phase": "train",
+      "command_rad_s": -0.35,
+      "reference_yaw_deg": -27.266944746810026,
+      "imu_abs_rate_p95_rad_s": 0.33766424425530067,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07701564886096433,
+          "persistent_wall_cells": [
+            30,
+            28
+          ]
+        },
+        "after": {
+          "valid_scans": 11,
+          "total_scans": 11,
+          "bearing_spread_deg": 0.08259984496772549,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.004494626572555726,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_high_left_01": {
+      "phase": "train",
+      "command_rad_s": 1.2,
+      "reference_yaw_deg": 22.924828774306757,
+      "imu_abs_rate_p95_rad_s": 0.7420706075216013,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.08063773281383867,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.06905747516357943,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.004024864325579557,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_high_right_01": {
+      "phase": "train",
+      "command_rad_s": -1.2,
+      "reference_yaw_deg": -24.295381953835523,
+      "imu_abs_rate_p95_rad_s": 0.8153761321571036,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.06835281118148318,
+          "persistent_wall_cells": [
+            29,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.05535448871540355,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.004186481947006268,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_long_high_left_01": {
+      "phase": "train",
+      "command_rad_s": 1.2,
+      "reference_yaw_deg": 73.78200424873327,
+      "imu_abs_rate_p95_rad_s": 1.0789704222032843,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07968605470341615,
+          "persistent_wall_cells": [
+            30,
+            31
+          ]
+        },
+        "after": {
+          "valid_scans": 11,
+          "total_scans": 11,
+          "bearing_spread_deg": 0.048513574722154784,
+          "persistent_wall_cells": [
+            30,
+            32
+          ]
+        },
+        "translation_m": 0.012507634974085979,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_long_high_right_01": {
+      "phase": "train",
+      "command_rad_s": -1.2,
+      "reference_yaw_deg": -78.81338411170272,
+      "imu_abs_rate_p95_rad_s": 1.1613854747034147,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.05038423297427042,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.06581110976266893,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.01282272958595425,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_low_left_01": {
+      "phase": "train",
+      "command_rad_s": 0.5,
+      "reference_yaw_deg": 18.11700162703973,
+      "imu_abs_rate_p95_rad_s": 0.5056123096306271,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.06552107810635208,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.05630931158220685,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.0025707829876594063,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_low_right_01": {
+      "phase": "train",
+      "command_rad_s": -0.5,
+      "reference_yaw_deg": -16.769493749473824,
+      "imu_abs_rate_p95_rad_s": 0.4006368144980384,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.04691660527061484,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.05768398699033426,
+          "persistent_wall_cells": [
+            30,
+            32
+          ]
+        },
+        "translation_m": 0.0029758520233658685,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_mid_left_01": {
+      "phase": "train",
+      "command_rad_s": 0.8,
+      "reference_yaw_deg": 23.414549766854005,
+      "imu_abs_rate_p95_rad_s": 0.6743867391292614,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07030810186404948,
+          "persistent_wall_cells": [
+            30,
+            28
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0783265077923398,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.002897978065406769,
+        "odom_mode": "encoder"
+      }
+    },
+    "train_mid_right_01": {
+      "phase": "train",
+      "command_rad_s": -0.8,
+      "reference_yaw_deg": -22.84490176787748,
+      "imu_abs_rate_p95_rad_s": 0.5746723208606531,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0675562502729635,
+          "persistent_wall_cells": [
+            29,
+            32
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0675706563634417,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.0032429458880500906,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_crawl_left_01": {
+      "phase": "verify",
+      "command_rad_s": 0.35,
+      "reference_yaw_deg": 27.423208078451648,
+      "imu_abs_rate_p95_rad_s": 0.3287515515413467,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.06833657293438906,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0747445966191347,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.004299759795098586,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_crawl_right_01": {
+      "phase": "verify",
+      "command_rad_s": -0.35,
+      "reference_yaw_deg": -29.95718302629423,
+      "imu_abs_rate_p95_rad_s": 0.3327544149032841,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.049485820706153254,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.08024962445299473,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.004565979832886474,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_high_left_01": {
+      "phase": "verify",
+      "command_rad_s": 1.2,
+      "reference_yaw_deg": 25.646267028856045,
+      "imu_abs_rate_p95_rad_s": 0.8517896401174422,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07455314520507787,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.08655790620294639,
+          "persistent_wall_cells": [
+            30,
+            28
+          ]
+        },
+        "translation_m": 0.003360825003948369,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_high_right_01": {
+      "phase": "verify",
+      "command_rad_s": -1.2,
+      "reference_yaw_deg": -26.230031534423013,
+      "imu_abs_rate_p95_rad_s": 0.8123447134125459,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07447184293458589,
+          "persistent_wall_cells": [
+            30,
+            29
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07729693229183707,
+          "persistent_wall_cells": [
+            30,
+            31
+          ]
+        },
+        "translation_m": 0.0038553109992041775,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_long_high_left_01": {
+      "phase": "verify",
+      "command_rad_s": 1.2,
+      "reference_yaw_deg": 68.05630879012043,
+      "imu_abs_rate_p95_rad_s": 1.095066721229802,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07413530216677564,
+          "persistent_wall_cells": [
+            30,
+            31
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0664916676332239,
+          "persistent_wall_cells": [
+            30,
+            31
+          ]
+        },
+        "translation_m": 0.008025979754369066,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_long_high_right_01": {
+      "phase": "verify",
+      "command_rad_s": -1.2,
+      "reference_yaw_deg": -72.67259737701194,
+      "imu_abs_rate_p95_rad_s": 1.1018948363184053,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.08945671244282996,
+          "persistent_wall_cells": [
+            30,
+            31
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.09278551641917182,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.011809421688946374,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_low_left_01": {
+      "phase": "verify",
+      "command_rad_s": 0.5,
+      "reference_yaw_deg": 22.768428766397715,
+      "imu_abs_rate_p95_rad_s": 0.47810810228076145,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.06335108728250137,
+          "persistent_wall_cells": [
+            30,
+            29
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0790703739229107,
+          "persistent_wall_cells": [
+            30,
+            28
+          ]
+        },
+        "translation_m": 0.0028790437037810226,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_low_right_01": {
+      "phase": "verify",
+      "command_rad_s": -0.5,
+      "reference_yaw_deg": -23.764926265299426,
+      "imu_abs_rate_p95_rad_s": 0.44161823616564794,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.03732386924676242,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.08565308428177974,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.0038297356826164715,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_mid_left_01": {
+      "phase": "verify",
+      "command_rad_s": 0.8,
+      "reference_yaw_deg": 24.89905161577627,
+      "imu_abs_rate_p95_rad_s": 0.6178053464411701,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.05444792449386305,
+          "persistent_wall_cells": [
+            29,
+            31
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0569054410901854,
+          "persistent_wall_cells": [
+            30,
+            30
+          ]
+        },
+        "translation_m": 0.004258792425515678,
+        "odom_mode": "encoder"
+      }
+    },
+    "verify_mid_right_02": {
+      "phase": "verify",
+      "command_rad_s": -0.8,
+      "reference_yaw_deg": -25.214102265198996,
+      "imu_abs_rate_p95_rad_s": 0.6269012987265835,
+      "reference_quality": {
+        "before": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.07953587940124662,
+          "persistent_wall_cells": [
+            30,
+            32
+          ]
+        },
+        "after": {
+          "valid_scans": 12,
+          "total_scans": 12,
+          "bearing_spread_deg": 0.0633179125902269,
+          "persistent_wall_cells": [
+            30,
+            29
+          ]
+        },
+        "translation_m": 0.0038685412316720553,
+        "odom_mode": "encoder"
+      }
+    }
+  },
+  "rejected": {
+    "pilot_low_left": "雷达参考转角与指令方向或范围不符（1.05°）。",
+    "verify_mid_right_01": "试次未完成。"
+  }
+}

@@ -23,5 +23,7 @@ void begin(); // 初始化 PCNT/MCPWM，启动独立 50 Hz 控制任务；上电
 // v=w=0：直接撤驱动；每条有效非零命令刷新 5 秒超时，通信心跳不刷新。
 bool setBodyVelocity(double v, double w);
 void stop(); // 下个控制周期撤驱动，绕过斜坡；不施加主动制动。
+// IMU 采样任务提交已校准的车体 Z 轴角速度（rad/s）和单调采样时间。
+void updateGyro(double angularZ, uint64_t timestampUs);
 Status getStatus();
 } // namespace WheelControl

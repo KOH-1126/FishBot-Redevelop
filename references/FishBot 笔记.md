@@ -147,13 +147,43 @@ $$
 \end{gather*}
 $$
 
-## 里程计线性插值
+## 里程计中点积分
+
+$\Delta t$ 取两次有效编码器采样之间的实际时间差，标称为 20 ms。由该时间段的机体前向速度 $\dot{x}_{R,k}$ 和角速度 $\dot{\theta}_k$ 得到 $\Delta s = \dot{x}_{R,k}\Delta t$ 和 $\Delta\theta = \dot{\theta}_k\Delta t$，再用航向中点将位移投影到里程计坐标系。
 
 $$
 \begin{align}
-x_{k+1} &= x_{k} + \dot{x}_k\cdot\Delta t \\
-y_{k+1} &= y_{k} + \dot{y}_k\cdot\Delta t \\
-\theta_{k+1} &= \theta_{k} + \dot{\theta}_k\cdot\Delta t
+x_{k+1} &= x_k + \Delta s\cos\!\left(\theta_k + \frac{\Delta\theta}{2}\right) \\
+y_{k+1} &= y_k + \Delta s\sin\!\left(\theta_k + \frac{\Delta\theta}{2}\right) \\
+\theta_{k+1} &= \theta_k + \Delta\theta
 \end{align}
 $$
+
+## 里程计标定
+
+- $k_L$ 对应 `metersPerTick[0]`，表示左轮每个编码器 tick 对应的有效行驶距离，单位为 m/tick。
+- $k_R$ 对应 `metersPerTick[1]`，表示右轮每个编码器 tick 对应的有效行驶距离，单位为 m/tick。
+- $b$ 对应 `wheelSeparationM`，表示差速模型的有效轮距，单位为 m。它对应运动学公式中的完整轮距 $2l$。
+
+每次实验用结束时的累计计数减去开始时的累计计数，得到左、右轮的有符号计数增量 $\Delta N_L$ 和 $\Delta N_R$。统一计数方向，使每个轮子朝车体前进方向滚动时增量为正。两轮的有符号行驶距离为
+
+$$
+s_L = k_L\Delta N_L,\qquad s_R = k_R\Delta N_R.
+$$
+
+设 $S$ 为驱动轮轴线中点的实际有符号行驶路程（m），前进为正、后退为负。设 $\Delta\theta$ 为车身实际累计航向角变化（rad），俯视逆时针为正。差速运动学给出
+
+$$
+\begin{aligned}
+S &= \frac{s_L+s_R}{2}
+   = \frac{k_L\Delta N_L+k_R\Delta N_R}{2}, \\
+\Delta\theta &= \frac{s_R-s_L}{b}
+   = \frac{k_R\Delta N_R-k_L\Delta N_L}{b}.
+\end{aligned}
+$$
+
+两类实验都记录左右轮的计数增量，并独立测量小车的运动量。
+
+- **直行实验**测量驱动轮轴线中点的起终点距离和实际航向变化。轨迹接近直线时，可用有符号的起终点距离近似 $S$。若车身出现航向偏差，方程中使用实测的 $\Delta\theta$。理想直行时 $\Delta\theta=0$，两轮各自的行驶距离都等于 $S$，即 $k_L\Delta N_L=k_R\Delta N_R=S$。
+- **原地旋转实验**测量车身实际转过的累计角度 $\Delta\theta$，包括完整圈数和余角。用 $k_R\Delta N_R-k_L\Delta N_L=b\Delta\theta$ 约束轮距。若确认驱动轮轴线中点基本保持在原处，也可利用 $S\approx0$，即 $k_L\Delta N_L+k_R\Delta N_R\approx0$。
 

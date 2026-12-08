@@ -17,7 +17,7 @@
 
 ## 已完成的无线验证
 
-`captures/wifi_preflight.csv`：3秒162帧，帧序号连续、故障码零、使能及两轮输出始终零；平均控制周期20 ms。UDP命令回执、CSV记录、VOFA+本机转发已接通。
+`../../data/motor_control/2026-11-15/raw/wifi_preflight.csv`：3秒162帧，帧序号连续、故障码零、使能及两轮输出始终零；平均控制周期20 ms。UDP命令回执、CSV记录、VOFA+本机转发已接通。
 
 6项Python测试通过，其中包含模拟无线遥测中断后脚本发出STOP的集成测试。
 
@@ -50,7 +50,7 @@ python3 tools/run_trial.py trials/ground_01.json --host 10.58.106.99
 python3 tools/run_trial.py trials/ground_02.json --host 10.58.106.99
 ```
 
-每次记录CSV及阶段JSON到captures，重名时另存。脚本要求先收到有效遥测再执行ENABLE；遥测超过0.5秒未更新、控制器报告故障或任一轮滤波速度超过0.18 m/s即结束并发STOP。命令心跳正常每100 ms发送；通信彻底中断时还有固件1秒超时禁用。
+每次记录CSV及阶段JSON到根目录的 `data/local/motor_control/captures/`，重名时另存。脚本要求先收到有效遥测再执行ENABLE；遥测超过0.5秒未更新、控制器报告故障或任一轮滤波速度超过0.18 m/s即结束并发STOP。命令心跳正常每100 ms发送；通信彻底中断时还有固件1秒超时禁用。
 
 STOP输出零占空比，车的滑行停止距离需实测；定时测试不保证指定行驶距离。0.18 m/s是前两次低速试验的脚本保护阈值，未改变固件0.45 m/s目标速度范围。
 

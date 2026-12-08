@@ -1,0 +1,10 @@
+{
+  "phase": "verify",
+  "odom_mode": "encoder",
+  "status": "complete",
+  "rate_rad_s": 0.35,
+  "duration_s": 3.141592653589793,
+  "nominal_angle_deg": 63.0,
+  "imu_stop_target_deg": null,
+  "stop_reason": "time_limit"
+}

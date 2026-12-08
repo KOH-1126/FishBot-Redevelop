@@ -17,11 +17,11 @@
 
 ## 数据文件
 
-- `captures/bench_openloop_01.csv` / `.json`：8%、15%测试。
-- `captures/bench_openloop_02.csv` / `.json`：20%、25%、30%测试。
-- `captures/bench_openloop_03.csv` / `.json`：40%、50%测试。
-- `captures/bench_pi_left_01.csv` / `.json`：左轮首次 PI 测试。
-- `captures/bench_right_confirm_01.csv` / `.json`：右轮50%单独测试。
+- `../../data/motor_control/2026-11-15/raw/bench_openloop_01.csv` / `.json`：8%、15%测试。
+- `../../data/motor_control/2026-11-15/raw/bench_openloop_02.csv` / `.json`：20%、25%、30%测试。
+- `../../data/motor_control/2026-11-15/raw/bench_openloop_03.csv` / `.json`：40%、50%测试。
+- `../../data/motor_control/2026-11-15/raw/bench_pi_left_01.csv` / `.json`：左轮首次 PI 测试。
+- `../../data/motor_control/2026-11-15/raw/bench_right_confirm_01.csv` / `.json`：右轮50%单独测试。
 
 每次试验都已执行STOP并关闭STREAM，串口已释放。首次阶段的120/200/0等参数已被后续架空初调取代，当前结果见下文。
 
@@ -56,7 +56,7 @@
 - 这是架空初始参数，已验证正向0.05～0.15 m/s、反向0.10 m/s及两轮不同目标。
 - 尚未验证直接正反向切换、外力扰动或地面负载；不将架空参数视为地面最终参数。
 - 后续无线地面复调时重新评估起步、负载扰动、两轮跟踪。若要缩短低速起步等待，可在讨论后考虑速度前馈/摩擦补偿，目前保持纯PI。
-- 原始数据、阶段时间、指标JSON与曲线PNG保存于 `captures/bench_pi_both_01*`、`bench_pi_dual_01*`、`bench_pi_dual_02*`、`bench_pi_final_01*`。
+- 原始数据、阶段时间、指标JSON与曲线PNG保存于 `../../data/motor_control/2026-11-15/raw/bench_pi_both_01*`、`bench_pi_dual_01*`、`bench_pi_dual_02*`、`bench_pi_final_01*`。
 
 ## 无线落地调试准备
 

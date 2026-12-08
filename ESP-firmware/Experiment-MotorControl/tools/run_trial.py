@@ -11,7 +11,7 @@ from pathlib import Path
 import signal
 import time
 from types import SimpleNamespace
-from pid_client import SerialClient, Client, Capture
+from pid_client import CAPTURE_DIR, SerialClient, Client, Capture
 
 
 def load_plan(path):
@@ -49,7 +49,7 @@ def check_telemetry(capture, plan):
 
 
 def run(args, plan):
-    base = Path(__file__).resolve().parents[1] / 'captures' / plan['name']
+    base = args.output_dir / plan['name']
     if base.with_suffix('.csv').exists():
         base = base.with_name(base.name + '_' + datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
     serial_port = None if args.host else (args.serial or '/dev/ttyUSB0')
@@ -129,6 +129,7 @@ def main():
     transport.add_argument('--serial', help='USB serial device (default /dev/ttyUSB0)')
     parser.add_argument('--port', type=int, default=1347)
     parser.add_argument('--listen-port', type=int, default=1349)
+    parser.add_argument('--output-dir', type=Path, default=CAPTURE_DIR, help='Directory for CSV and JSON recordings')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     plan = load_plan(args.plan)

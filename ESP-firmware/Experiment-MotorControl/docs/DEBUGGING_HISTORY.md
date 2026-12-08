@@ -39,7 +39,7 @@ STOP
 仅验证零输出下的数据链路并保存 CSV：
 
 ```bash
-~/.platformio/penv/bin/python tools/pid_client.py --serial /dev/ttyUSB0 --csv captures/usb_check.csv record --seconds 3
+~/.platformio/penv/bin/python tools/pid_client.py --serial /dev/ttyUSB0 --csv ../../data/local/motor_control/captures/usb_check.csv record --seconds 3
 ```
 
 地面阶段使用同一个脚本，去掉 `--serial /dev/ttyUSB0`，连接热点后走 Wi-Fi。控制算法、通道编号、CSV 列和 VOFA+ 配置保持一致。
@@ -100,7 +100,7 @@ Python 同时保存 CSV，我们之后可直接读取文件分析，无需依赖
    # STA 模式：python3 tools/pid_client.py --host <ESP32-IP> shell
    ```
 
-3. 脚本订阅 UDP 1349，转发纯 JustFloat 到 `127.0.0.1:1348`，并自动保存到 `captures/时间.csv`。若 VOFA+ 版本要求填写远端地址，可填 `127.0.0.1`；本方案只需接收，无需通过 VOFA+ 发送命令。
+3. 脚本订阅 UDP 1349，转发纯 JustFloat 到 `127.0.0.1:1348`，并自动保存到 `data/local/motor_control/captures/时间.csv`。若 VOFA+ 版本要求填写远端地址，可填 `127.0.0.1`；本方案只需接收，无需通过 VOFA+ 发送命令。
 4. 添加波形图，将前四个通道绑定到 Y 轴。两轮目标相同时通道 0、1 重合，显示其中一个目标和两条反馈即可。
 5. 当前用户已确认电池开启。地面测试前先停车、完成无线链路检查，再按计划启用目标速度。
 
@@ -125,7 +125,7 @@ python3 tools/pid_client.py record --seconds 30
 自定义 CSV 文件：
 
 ```bash
-python3 tools/pid_client.py --csv captures/trial01.csv shell
+python3 tools/pid_client.py --csv ../../data/local/motor_control/captures/trial01.csv shell
 ```
 
 ## JustFloat 通道（从 0 开始）
@@ -214,7 +214,7 @@ g++ -std=c++11 -Wall -Wextra -Werror -I lib/PidController lib/PidController/PidC
 ### USB 准备验证记录
 
 - USB 遥测、串口回执分流、CSV 记录与本机 VOFA+ 转发已加入；最新固件已烧录。
-- 真实 USB 零输出预检：`captures/usb_preflight.csv`，3 秒内 152 帧，序号无丢帧。
+- 真实 USB 零输出预检：`../../../data/motor_control/2026-11-15/raw/usb_preflight.csv`，3 秒内 152 帧，序号无丢帧。
 - 控制周期最小/平均/最大约 19.996 / 20.000 / 20.003 ms；左右目标、占空比、使能及故障全程为零。
 - 5 项 Python 测试通过，新增伪终端分片串口数据与命令回执交错测试。
 - 预检结束已关闭 STREAM 并释放串口，没有后台调参进程。VOFA+ 实际界面绘图留到下一轮确认。
@@ -225,8 +225,8 @@ g++ -std=c++11 -Wall -Wextra -Werror -I lib/PidController lib/PidController/PidC
 
 ```bash
 # 此命令会实际转轮；仅在架空并准备好测试时运行。
-~/.platformio/penv/bin/python tools/run_trial.py captures/bench_pi_dual_02.json
-python3 tools/analyze_trial.py captures/bench_pi_dual_02 --plot
+~/.platformio/penv/bin/python tools/run_trial.py ../../../data/motor_control/2026-11-15/raw/bench_pi_dual_02.json
+python3 tools/analyze_trial.py ../../../data/motor_control/2026-11-15/raw/bench_pi_dual_02 --plot
 ```
 
 统计中的稳态值取每段最后1秒；“进入误差带”使用 ±max(0.005 m/s, 目标绝对值的5%)，不是所有速度下都严格采用±5%。绘图使用主机接收时间，反馈为40 ms低通后的速度。

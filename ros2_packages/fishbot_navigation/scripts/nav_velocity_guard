@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Stop the FishBot if the checked navigation command or feedback goes stale."""
+
+import math
+import signal
+import time
+
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+import rclpy
+from rclpy.clock import Clock, ClockType
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from rclpy.signals import SignalHandlerOptions
+from sensor_msgs.msg import LaserScan
+
+
+class NavVelocityGuard(Node):
+    def __init__(self):
+        super().__init__('nav_velocity_guard')
+        self.command_timeout = self.timeout('command_timeout', 0.25)
+        self.scan_timeout = self.timeout('scan_timeout', 0.55)
+        self.odom_timeout = self.timeout('odom_timeout', 0.45)
+        self.command = None
+        self.scan = None
+        self.odom = None
+        self.moving = False
+        self.zero_until = 0.0
+        self.publisher = self.create_publisher(Twist, 'cmd_vel', 1)
+        self.create_subscription(Twist, 'nav/cmd_vel_checked', self.on_command, 1)
+        self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
+        self.create_subscription(Odometry, '/odom', self.on_odom, qos_profile_sensor_data)
+        self.create_timer(0.04, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
+
+    def timeout(self, name, default):
+        value = self.declare_parameter(name, default).value
+        if not math.isfinite(value) or value <= 0.0:
+            raise ValueError(f'{name} must be positive and finite')
+        return value
+
+    @staticmethod
+    def sensor_sample(stamp):
+        return time.monotonic(), stamp.sec * 1_000_000_000 + stamp.nanosec
+
+    def on_scan(self, msg):
+        self.scan = None
+        if not (msg.header.frame_id == 'laser_link' and math.isfinite(msg.range_max)
+                and 0.0 < msg.range_min < msg.range_max):
+            return
+        usable = 0
+        for distance in msg.ranges:
+            if msg.range_min <= distance <= msg.range_max:
+                usable += 1
+                if usable >= 3:
+                    self.scan = self.sensor_sample(msg.header.stamp)
+                    return
+
+    def on_odom(self, msg):
+        self.odom = None
+        velocity = msg.twist.twist
+        if (msg.header.frame_id == 'odom' and msg.child_frame_id == 'base_footprint'
+                and math.isfinite(velocity.linear.x) and math.isfinite(velocity.angular.z)):
+            self.odom = self.sensor_sample(msg.header.stamp)
+
+    def on_command(self, msg):
+        linear, angular = msg.linear.x, msg.angular.z
+        if not (math.isfinite(linear) and math.isfinite(angular)):
+            self.command = None
+            return
+        # Copy only the two DOFs supported by the firmware.
+        command = Twist()
+        command.linear.x = linear
+        command.angular.z = angular
+        self.command = time.monotonic(), command
+
+    @staticmethod
+    def fresh(sample, timeout, now, ros_now):
+        if sample is None:
+            return False
+        received, stamp = sample
+        age = (ros_now - stamp) / 1_000_000_000
+        return stamp > 0 and now - received <= timeout and -0.05 <= age <= timeout
+
+    def tick(self):
+        now = time.monotonic()
+        ros_now = self.get_clock().now().nanoseconds
+        reason = '导航命令超时'
+        if self.command is not None and now - self.command[0] <= self.command_timeout:
+            command = self.command[1]
+            if command.linear.x == 0.0 and command.angular.z == 0.0:
+                reason = None  # An explicit stop always passes.
+            elif not self.fresh(self.scan, self.scan_timeout, now, ros_now):
+                reason = '/scan 失效或过期'
+            elif not self.fresh(self.odom, self.odom_timeout, now, ros_now):
+                reason = '/odom 失效或过期'
+            else:
+                self.zero_until = 0.0
+                self.moving = True
+                self.publisher.publish(command)
+                return
+
+        if self.moving:
+            self.moving = False
+            self.zero_until = now + 0.5
+            if reason is not None:
+                self.command = None
+                self.get_logger().warning(f'{reason}，发送零速度')
+        if now < self.zero_until:
+            self.publisher.publish(Twist())
+
+    def stop(self):
+        if self.moving or time.monotonic() < self.zero_until:
+            for _ in range(5):
+                self.publisher.publish(Twist())
+                time.sleep(0.02)
+
+
+def main():
+    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+    guard = None
+    stopping = False
+
+    def request_stop(_signum, _frame):
+        nonlocal stopping
+        stopping = True
+
+    signal.signal(signal.SIGINT, request_stop)
+    signal.signal(signal.SIGTERM, request_stop)
+    try:
+        guard = NavVelocityGuard()
+        while not stopping:
+            rclpy.spin_once(guard, timeout_sec=0.05)
+    finally:
+        if guard is not None:
+            guard.stop()
+            guard.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

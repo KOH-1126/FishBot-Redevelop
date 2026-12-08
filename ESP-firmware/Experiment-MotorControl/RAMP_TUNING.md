@@ -25,7 +25,7 @@ VOFA+可显示0/1外部命令、14/15内部参考、2/3实际速度。
 
 1. 烧录后先确认禁用、零输出、RAMP参数解析和新遥测通道。
 2. 拔USB恢复地面测试：`trials/ground_11_ramp_smoke.json`验证0.10 m/s起步和普通零速命令减速。
-3. `trials/ground_12_ramp040.json`验证0.40 m/s命令，与无斜坡的 `captures/ground_09_040_limit100.csv` 比较前0.5秒的PWM及速度。
+3. `trials/ground_12_ramp040.json`验证0.40 m/s命令，与无斜坡的 `../../data/motor_control/2026-11-15/raw/ground_09_040_limit100.csv` 比较前0.5秒的PWM及速度。
 4. 依据实测及操作者对起步抽动的观察调整RAMP；先保持PI不变。
 
 0.3 m/s²使20 ms参考增量最多0.006 m/s，从0到0.40参考约1.33秒；这是内部参考的限制，不是实测车身加速度的保证。
@@ -41,5 +41,5 @@ VOFA+可显示0/1外部命令、14/15内部参考、2/3实际速度。
 - ground_11低速试验420帧：参考最大变化率约0.30000007 m/s²，普通零速减速正常；所有禁用帧参考与输出均为0，无丢帧、无故障。
 - ground_12的0.40试验505帧，无丢帧、无故障；末1秒均速左0.39984、右0.39986 m/s；普通零速命令后约1.49秒进入±0.005 m/s范围。
 - 操作者反馈：明显平顺，抽动基本消失。先保留RAMP0.3，不继续增加其他控制项。
-- 对比曲线为 `captures/startup_ramp_comparison.png`，全程曲线为 `captures/ground_12_ramp030_target040.png`。
+- 对比曲线为 `../../data/motor_control/2026-11-15/figures/startup_ramp_comparison.png`，全程曲线为 `../../data/motor_control/2026-11-15/figures/ground_12_ramp030_target040.png`。
 - 对比中的约100 ms轮速变化率仅是编码器平顺性指标，不等同于IMU测得的车身加速度或加加速度。

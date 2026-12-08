@@ -1,8 +1,8 @@
-# Experiment：双轮轮速控制
+# Experiment-MotorControl 轮速控制实验
 
-ESP32-WROOM-32E上的左右轮独立PI控制、编码器测速和速度参考斜坡。普通固件**默认关闭调试Wi-Fi、上电禁用停车**，保留USB速度命令与C++控制API，便于后续接入上位机/ROS 2。
+ESP32-WROOM-32E 的独立轮速实验，提供双轮 PI、编码器测速和速度斜坡。默认环境通过 USB 调试，上电保持禁用。实车 ROS 2 控制使用 [MainProject](../MainProject/README.md)。
 
-## 当前参数
+## 实验固件参数
 
 | 项目 | 值 |
 | --- | --- |
@@ -22,9 +22,9 @@ SPEED零速命令经过斜坡减速；STOP/故障停机直接撤驱动，不等�
 - [控制接口](docs/CONTROL_API.md)：C++ API、串口命令、遥测及恢复调试Wi-Fi。
 - [算法说明](docs/CONTROL_ALGORITHM.md)：测速、滤波、PI抗饱和、参考斜坡、启停及验证边界。
 - [运动学与里程计](docs/KINEMATICS_ODOM.md)：正逆运动学、初始姿态 odom 坐标、C++/串口读取及实机验收。
-- [2026-11-15归档](data/2026-11-15/README.md)：原始数据副本、曲线、SHA-256清单及逐阶段统计。
-- [启动前后对比](data/2026-11-15/figures/startup_ramp_comparison.png)、[高速验证](data/2026-11-15/figures/ground_high_speed_summary.png)。
-- `TUNING_LOG.md`、`GROUND_RESULTS.md`、`RAMP_TUNING.md`：历史调试过程与详细结果。
+- [2026-11-15归档](../../data/motor_control/2026-11-15/README.md)：原始数据副本、曲线、SHA-256清单及逐阶段统计。
+- [启动前后对比](../../data/motor_control/2026-11-15/figures/startup_ramp_comparison.png)、[高速验证](../../data/motor_control/2026-11-15/figures/ground_high_speed_summary.png)。
+- [台架调参](TUNING_LOG.md)、[地面试验](GROUND_RESULTS.md)和[速度斜坡整定](RAMP_TUNING.md)记录了各阶段参数和结果。
 
 ## 速度控制接口
 
@@ -63,8 +63,10 @@ SPEED/ENABLE/PING刷新租期；上例ENABLE后会请求运动，须持续心跳
 
 ## 构建与烧录
 
+从仓库根目录执行，烧录时使用实际串口。
+
 ```bash
-cd /home/jiaqingyang/ros2_ws/MyProject/ESP-firmware/Experiment-MotorControl
+cd ESP-firmware/Experiment-MotorControl
 ~/.platformio/penv/bin/pio run -e fishbot
 ~/.platformio/penv/bin/pio run -e fishbot -t upload --upload-port /dev/ttyUSB0
 ```
@@ -93,15 +95,18 @@ lib/Kinematics/            差速正逆运动学、坐标速度转换
 lib/Odom/                  使用编码器采样的 odom 位姿积分
 src/main.cpp              USB/可选Wi-Fi适配与遥测
 trials/                   历史试验和参数配置JSON
-captures/                 临时调试输出，运行时自动生成；旧记录已移到工程外备份
-data/2026-11-15/          归档、逐阶段汇总、曲线及校验清单
 docs/                    接口和算法文档
-tools/                   记录、试验执行、分析和整理工具
+tools/                   记录、试验执行和分析工具
+test/native/             本机运行的 C++ 与 Python 回归测试
 ```
+
+新采集默认写入根目录下的 `data/local/motor_control/captures/`。
 
 历史ground_01～10是在无斜坡固件上执行；在当前固件重现实验须明确选择`RAMP 0`。ground_11/12为带斜坡验证。普通Wi-Fi关闭版本应使用USB工具；如需执行无线历史试验，先显式恢复Wi-Fi调试固件。
 
-## 验证与整理
+## 回归验证
+
+以下命令从本实验目录执行。
 
 ```bash
 g++ -std=c++11 -Wall -Wextra -Werror -I lib/PidController lib/PidController/PidController.cpp test/native/pid_test.cpp -o /tmp/fishbot_pid_test
@@ -109,7 +114,6 @@ g++ -std=c++11 -Wall -Wextra -Werror -I lib/PidController lib/PidController/PidC
 g++ -std=c++11 -Wall -Wextra -Werror -I lib/SpeedRamp test/native/ramp_test.cpp -o /tmp/fishbot_ramp_test
 /tmp/fishbot_ramp_test
 ~/.platformio/penv/bin/python -m unittest discover -s test/native -p 'test_*.py'
-python3 tools/organize_results.py
 ```
 
 发布整理与板端验证结果见[RELEASE_CHECK.md](docs/RELEASE_CHECK.md)。
